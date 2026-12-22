@@ -565,7 +565,7 @@ body[data-view="desk"] { background: var(--white); }
      ========================================================= */
   const STEPS = [
     { id: 'coffee_frequency', kind: 'list', art: 'q1', title: 'How often do you drink coffee?',
-      options: ['Every day', 'A few times a week', 'Now and then', { label: 'I don’t drink coffee', endsSurvey: true }] },
+      options: ['Every day', 'A few times a week', 'Now and then'] },
     { id: 'use_where', kind: 'groups', art: 'q6', blue: true, size: 28, title: 'Where would you use Otter Pass most?',
       groups: [
         { id: 'use_near', label: 'Near', options: ['Home', 'Work', 'My commute'] },
@@ -573,9 +573,9 @@ body[data-view="desk"] { background: var(--white); }
           options: ['Indiranagar', 'Koramangala', 'HSR Layout', 'Whitefield', 'MG Road & CBD', 'Jayanagar & JP Nagar', 'Somewhere else'] },
       ] },
     { id: 'days_per_week', kind: 'list', art: 'q8', title: 'How many days a week would you actually use it?',
-      options: ['1–2 days', '3–4 days', 'Weekdays', 'Every day'] },
-    { id: 'monthly_price', kind: 'list', art: 'q9', blue: true, compact: true, size: 27, hint: true, title: 'A coffee every day for a month. What feels fair?',
-      options: ['Under ₹999', '₹999–₹1,499', '₹1,500–₹1,999', '₹2,000–₹2,499', '₹2,500 or more'] },
+      options: ['Every day', 'Weekdays', '3–4 days'] },
+    { id: 'monthly_price', kind: 'list', art: 'q9', blue: true, compact: true, size: 27, title: 'A coffee every day for a month. What feels fair?',
+      options: ['₹7,000 or more', '₹6,000–₹7,000', '₹5,000–₹6,000', '₹4,000–₹5,000', '₹3,000–₹4,000'] },
     { id: 'restaurant_tip', kind: 'text', art: 'q11', optional: true, eyebrow: 'Optional', title: 'Know a restaurant near you with great coffee?',
       label: 'Restaurant', placeholder: 'Name and area' },
   ];
