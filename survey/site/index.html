@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Otter Pass survey</title>
-<meta name="description" content="A 2-minute survey about Otter Pass: one monthly pass for your favourite independent cafés in Bengaluru.">
+<title>Otter Pass: join the waitlist</title>
+<meta name="description" content="Pay once a month and grab a coffee every day at handpicked restaurants near you in Bengaluru. Join the Otter Pass waitlist.">
 <meta name="theme-color" content="#FFFFFF" id="theme-color">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,6 +166,7 @@ h1.title { margin: 0; font-size: var(--size, 30px); line-height: 1.12; font-weig
 .groups { display: flex; flex-direction: column; gap: 22px; padding-top: 24px; }
 .group { padding: 0 24px; }
 .group-label { margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--fg-muted); }
+.group-note { font-weight: 400; }
 .group .opts { padding: 0; }
 
 /* ---------- Fields ---------- */
@@ -551,46 +552,44 @@ body[data-view="desk"] { background: var(--white); }
     // While it's empty, responses are only kept in this browser (for testing).
     submitUrl: 'https://script.google.com/macros/s/AKfycbzy32QRTh4sZ9IbnHCCtf8ElgTontT9-1siUx0EGbpuIdXwsvc98P_ESGgqS742UjKUEA/exec',
     resumeMaxAgeDays: 30,
-    storageKey: 'coffeepass:survey:v2',
+    storageKey: 'coffeepass:survey:v3',
     outboxKey: 'coffeepass:outbox:v1',
     localResponsesKey: 'coffeepass:responses:v1',
     qrLib: 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js',
   };
 
   /* =========================================================
-     Survey content (from "Coffee Pass Survey — Screens")
+     Survey content (from "Coffee Pass Survey — Screens - Direction A · v2 (waitlist first)")
+     People join the waitlist first; these questions are the optional part after it.
      ========================================================= */
   const STEPS = [
     { id: 'coffee_frequency', kind: 'list', title: 'How often do you drink coffee?',
       options: ['Every day', 'A few times a week', 'Now and then', { label: 'I don’t drink coffee', endsSurvey: true }] },
-    { id: 'cafe_frequency', kind: 'list', title: 'How often do you buy coffee at a café?',
-      options: ['Every day', 'A few times a week', 'About once a week', 'A few times a month', 'Rarely'] },
+    { id: 'coffee_source', kind: 'list', multi: true, title: 'Where do you get your coffee today?', sub: 'Choose all that apply.',
+      options: ['Make it at home', 'Office coffee', 'Café', 'Darshini or restaurant', 'Delivery apps'] },
+    { id: 'coffee_time', kind: 'list', multi: true, title: 'When do you usually have coffee out?', sub: 'Choose all that apply.',
+      options: ['Before 9 am', '9 am to noon', 'Afternoon', 'Evening'] },
     { id: 'usual_order', kind: 'list', multi: true, title: 'What do you usually order?', sub: 'Choose all that apply.',
-      options: ['Filter coffee', 'Espresso or Americano', 'Cappuccino, latte or flat white', 'Cold brew or iced coffee', 'Something else'] },
-    { id: 'monthly_spend', kind: 'list', compact: true, size: 27, title: 'Roughly how much do you spend on café coffee a month?',
-      options: ['Under ₹500', '₹500–₹999', '₹1,000–₹1,999', '₹2,000–₹2,999', '₹3,000–₹4,999', '₹5,000 or more'] },
-    { id: 'area', kind: 'chips', multi: true, max: 2, size: 28, title: 'Where do you spend most of your weekdays?', sub: 'Choose up to two.',
-      options: ['Indiranagar', 'Koramangala', 'HSR Layout', 'Whitefield', 'MG Road & CBD', 'Jayanagar & JP Nagar',
-        'Somewhere else'] },
-    { id: 'how_use', kind: 'list', multi: true, title: 'How would you use Otter Pass?', sub: 'Choose all that apply.',
-      options: ['Sit in at the café', 'Grab a takeaway', 'Delivered to my home or office (costs more)'] },
-    { id: 'coffees_per_month', kind: 'cards', size: 28, title: 'How many coffees a month would you want?',
-      cards: [['8', 'About two a week'], ['12', 'About three a week'], ['20', 'Every workday'], ['30', 'Every day']],
-      extra: 'Not sure yet' },
-    { id: 'price_per_coffee', kind: 'list', compact: true, size: 27, hint: true, title: 'What’s the most you’d pay per coffee on a pass?',
-      options: ['Under ₹120', '₹120–₹149', '₹150–₹179', '₹180–₹219', '₹220 or more'] },
-    { id: 'likelihood', kind: 'list', title: 'How likely are you to sign up?',
-      options: ['Definitely', 'Probably', 'Not sure', 'Probably not', 'Definitely not'] },
-    { id: 'blockers', kind: 'chips', multi: true, title: 'What might stop you?', sub: 'Choose all that apply.',
-      options: [{ label: 'Nothing, I’m in', exclusive: true }, 'The price', 'My usual café isn’t a partner', 'Not enough partner cafés near me',
-        'I’d rather pay per cup', 'I don’t like subscriptions', 'Something else'] },
-    { id: 'cafe_suggestions', kind: 'text', optional: true, eyebrow: 'Optional', title: 'Any cafés you’d love to see on Otter Pass?',
-      label: 'Your picks', placeholder: 'Up to three café names' },
-    { id: 'about', kind: 'about', title: 'A bit about you',
+      options: ['Filter coffee', 'Espresso or Americano', 'Cappuccino, latte or flat white', 'Cold coffee', 'Something else'] },
+    { id: 'monthly_spend', kind: 'list', compact: true, size: 27, title: 'Roughly how much do you spend on coffee outside each month?',
+      options: ['Under ₹500', '₹500–₹999', '₹1,000–₹1,999', '₹2,000–₹2,999', '₹3,000 or more'] },
+    { id: 'use_where', kind: 'groups', size: 28, title: 'Where would you use Otter Pass most?',
       groups: [
-        { id: 'age', label: 'Age', options: ['Under 18', '18–24', '25–30', '31–40', 'Over 40'] },
-        { id: 'occupation', label: 'What do you do?', options: ['Student', 'Working professional', 'Business owner', 'Freelancer', 'Something else'] },
+        { id: 'use_near', label: 'Near', options: ['Home', 'Work', 'My commute'] },
+        { id: 'area', label: 'Area', note: 'choose up to two', multi: true, max: 2,
+          options: ['Indiranagar', 'Koramangala', 'HSR Layout', 'Whitefield', 'MG Road & CBD', 'Jayanagar & JP Nagar', 'Somewhere else'] },
       ] },
+    { id: 'restaurant_ok', kind: 'list', size: 27, title: 'Would you grab your morning coffee at a restaurant if the coffee was great?',
+      options: ['Yes, if it’s good', 'Maybe, depends on the place', 'No, I’d stick to cafés'] },
+    { id: 'days_per_week', kind: 'list', title: 'How many days a week would you actually use it?',
+      options: ['1–2 days', '3–4 days', 'Weekdays', 'Every day'] },
+    { id: 'monthly_price', kind: 'list', compact: true, size: 27, hint: true, title: 'A coffee every day for a month. What feels fair?',
+      options: ['Under ₹999', '₹999–₹1,499', '₹1,500–₹1,999', '₹2,000–₹2,499', '₹2,500 or more'] },
+    { id: 'blockers', kind: 'chips', multi: true, title: 'What might stop you?', sub: 'Choose all that apply.',
+      options: [{ label: 'Nothing, I’m in', exclusive: true }, 'The price', 'No partner places near me', 'Not sure about coffee at restaurants',
+        'I’d rather pay per cup', 'I don’t like subscriptions', 'Something else'] },
+    { id: 'restaurant_tip', kind: 'text', optional: true, eyebrow: 'Optional', title: 'Know a restaurant near you with great coffee?',
+      label: 'Restaurant', placeholder: 'Name and area' },
   ];
   const norm = (list) => list.map((o) => (typeof o === 'string' ? { label: o } : o));
   STEPS.forEach((s, i) => {
@@ -600,20 +599,20 @@ body[data-view="desk"] { background: var(--white); }
   });
   const TOTAL = STEPS.length;
 
-  // Rough monthly cost shown under the price question.
+  // Rough price per cup shown under the price question (a month of daily coffee, about 30 cups).
   const PRICE_POINTS = {
-    'Under ₹120': { per: 120, kind: 'under' },
-    '₹120–₹149': { per: 135 },
-    '₹150–₹179': { per: 165 },
-    '₹180–₹219': { per: 200 },
-    '₹220 or more': { per: 220, kind: 'over' },
+    'Under ₹999': { per: 999 / 30, kind: 'under' },
+    '₹999–₹1,499': { per: 1249 / 30 },
+    '₹1,500–₹1,999': { per: 1750 / 30 },
+    '₹2,000–₹2,499': { per: 2250 / 30 },
+    '₹2,500 or more': { per: 2500 / 30, kind: 'over' },
   };
 
   const MSG = {
     single: 'Please choose an option to continue.',
     multi: 'Please choose at least one option to continue.',
     max: (n) => `You can choose up to ${n === 2 ? 'two' : n}.`,
-    about: 'Please choose your age and what you do.',
+    where: 'Please choose where you’d use it and at least one area.',
     phone: 'Please enter a valid 10-digit mobile number.',
     email: 'That email doesn’t look quite right. Mind checking it?',
     reach: 'Please enter a phone number or an email.',
@@ -623,20 +622,18 @@ body[data-view="desk"] { background: var(--white); }
      Illustrations (exported from the design file)
      ========================================================= */
   const ART = {
-    q1: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q1-w6\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"9\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q1-w6)\"><ellipse cx=\"120\" cy=\"128\" rx=\"40\" ry=\"7\" transform=\"rotate(-6 120 128)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(100 82) rotate(-8) scale(1 1)\"><path d=\"M-34 -26 C-42 -40 -28 -52 -16 -42 Z\" fill=\"#2340D8\"></path><path d=\"M34 -26 C42 -40 28 -52 16 -42 Z\" fill=\"#2340D8\"></path><path d=\"M-4 -36 L-4 -44 L4 -44 L4 -36\"></path><path d=\"M-20 28 L-28 42 M20 28 L28 42\"></path><circle cx=\"0\" cy=\"0\" r=\"34\" fill=\"#FFFFFE\"></circle><circle cx=\"0\" cy=\"0\" r=\"26\" fill=\"#FFFFFE\"></circle><path d=\"M0 0 L0 -17 M0 0 L12 7\" stroke-width=\"2.6\"></path><circle cx=\"0\" cy=\"0\" r=\"3\" fill=\"#2340D8\" stroke=\"none\"></circle><path d=\"M-26 -2 l4 0 M22 -2 l4 0 M-2 -24 l0 4 M-2 20 l0 4\" stroke-width=\"1.6\"></path></g><g transform=\"translate(48 70) rotate(180) scale(1 1)\"><path d=\"M0 -8 C3 -4 3 4 0 8\"></path><path d=\"M7 -11 C11 -5 11 5 7 11\"></path></g><g transform=\"translate(150 60) rotate(0) scale(1 1)\"><path d=\"M0 -8 C3 -4 3 4 0 8\"></path><path d=\"M7 -11 C11 -5 11 5 7 11\"></path></g><g transform=\"translate(180 54) rotate(0) scale(1 1)\"><path d=\"M0 0 l10 0 l-10 12 l10 0\" stroke-width=\"2.2\"></path><path d=\"M14 -14 l7 0 l-7 9 l7 0\" stroke-width=\"2\"></path></g><g transform=\"translate(260 116) rotate(0) scale(1 1)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
-    q2: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q2-w7\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"10\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q2-w7)\"><ellipse cx=\"130\" cy=\"132\" rx=\"56\" ry=\"7\" transform=\"rotate(-6 130 132)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(108 108) rotate(-6) scale(1 1)\"><path d=\"M-48 -2 C-50 -18 -40 -28 -24 -30 L-6 -30 C4 -16 20 -10 40 -8 C50 -6 54 0 52 8 L-48 8 Z\" fill=\"#FFFFFE\"></path><path d=\"M-52 8 L52 8 C58 8 58 20 50 20 L-48 20 C-56 20 -56 8 -52 8 Z\" fill=\"#FFFFFE\"></path><path d=\"M-28 -8 C-18 -16 -4 -12 6 0 L-10 2 Z\" fill=\"#2340D8\"></path><path d=\"M-14 -24 L-2 -16 M-8 -28 L4 -20 M-20 -18 L-8 -10\" stroke-width=\"2\"></path><path d=\"M-48 14 L50 14\" stroke-width=\"1.4\"></path></g><path d=\"M30 92 L50 92 M24 104 L44 104\" stroke-width=\"2.2\"></path><ellipse cx=\"252\" cy=\"132\" rx=\"26\" ry=\"6\" transform=\"rotate(-6 252 132)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(234 92) rotate(10) scale(1 1)\"><path d=\"M-18 -32 L18 -32 L18 26 l-6 6 l-6 -6 l-6 6 l-6 -6 l-6 6 l-6 -6 Z\" fill=\"#FFFFFE\"></path><path d=\"M-10 -20 L10 -20 M-10 -10 L6 -10 M-10 0 L10 0 M-10 12 L2 12\" stroke-width=\"1.8\"></path><path d=\"M4 12 L10 12\" stroke-width=\"3\"></path></g><g transform=\"translate(300 120) rotate(0) scale(0.6 0.6)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
-    q3: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q3-w8\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"11\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q3-w8)\"><ellipse cx=\"104\" cy=\"136\" rx=\"40\" ry=\"6\" transform=\"rotate(-6 104 136)\" fill=\"#1830B0\" stroke=\"none\"></ellipse><g transform=\"translate(84 86) rotate(0) scale(1 1)\"><path d=\"M-30 46 L-18 -38 M30 46 L18 -38\" stroke-width=\"2.6\"></path><path d=\"M-24 -34 L24 -34 L28 28 L-28 28 Z\" fill=\"#2340D8\"></path><path d=\"M-14 -22 C-8 -26 -2 -18 4 -22 C8 -24 12 -20 14 -22\" stroke-width=\"2\"></path><path d=\"M-16 -8 L12 -8 M-16 2 L6 2 M-16 12 L14 12\" stroke-width=\"1.8\"></path><path d=\"M8 2 L14 2\" stroke-width=\"3\"></path></g><ellipse cx=\"212\" cy=\"130\" rx=\"48\" ry=\"7\" transform=\"rotate(-6 212 130)\" fill=\"#1830B0\" stroke=\"none\"></ellipse><g transform=\"translate(196 106) rotate(-6) scale(1 1)\"><path d=\"M-42 10 C-48 -4 -38 -16 -26 -14 C-22 -28 -6 -32 4 -24 C14 -32 30 -26 30 -12 C42 -14 50 0 42 10 C30 20 -30 20 -42 10 Z\" fill=\"#2340D8\"></path><path d=\"M-26 -14 C-24 -2 -20 8 -16 15 M4 -24 C4 -10 4 4 2 17 M30 -12 C24 0 20 8 16 15\" stroke-width=\"2\"></path><path d=\"M-34 4 C-30 0 -28 6 -32 9 M36 2 C32 -2 30 4 34 7\" stroke-width=\"1.6\"></path></g><path d=\"M190 74 c-7 -7 7 -12 0 -20 c-7 -7 6 -11 1 -18\" stroke-width=\"2.6\"></path><g transform=\"translate(270 52) rotate(0) scale(1 1)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g><g transform=\"translate(286 120) rotate(0) scale(0.7 0.7)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
-    q4: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 130\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q4-w9\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"12\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q4-w9)\"><ellipse cx=\"122\" cy=\"120\" rx=\"52\" ry=\"7\" transform=\"rotate(-6 122 120)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(100 82) rotate(-4) scale(0.9 0.9)\"><path d=\"M-46 -36 L28 -36 L34 -24\" stroke-width=\"2.2\"></path><path d=\"M-46 -24 L40 -24 C46 -24 48 -20 48 -14 L48 30 C48 36 44 38 38 38 L-46 38 Z\" fill=\"#FFFFFE\"></path><path d=\"M26 2 L48 2 L48 18 L26 18 Z\" fill=\"#2340D8\"></path><circle cx=\"32\" cy=\"10\" r=\"2\" fill=\"#2340D8\" stroke=\"none\"></circle></g><g transform=\"translate(186 40) rotate(14) scale(1 1)\"><path d=\"M0 0 C-14 -18 -28 -8 -18 4 C-26 10 -14 20 0 6 Z\" fill=\"#FFFFFE\"></path><path d=\"M0 0 C14 -18 28 -8 18 4 C26 10 14 20 0 6 Z\" fill=\"#FFFFFE\"></path><ellipse cx=\"0\" cy=\"4\" rx=\"3\" ry=\"9\" fill=\"#2340D8\" stroke=\"none\"></ellipse><path d=\"M-1 -4 C-4 -12 -8 -14 -10 -16 M1 -4 C4 -12 8 -14 10 -16\" stroke-width=\"1.4\"></path></g><path d=\"M120 50 C140 30 150 60 172 46\" stroke-dasharray=\"1 7\" stroke-width=\"2.4\"></path><g transform=\"translate(230 80) rotate(20) scale(0.7 0.7)\"><path d=\"M0 -8 C4 -2 6 2 6 5 C6 9 3 11 0 11 C-3 11 -6 9 -6 5 C-6 2 -4 -2 0 -8 Z\" fill=\"#2340D8\" stroke-width=\"1.4\"></path></g><g transform=\"translate(250 108) rotate(0) scale(0.6 0.6)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
-    q5: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q5-w10\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"13\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q5-w10)\"><path d=\"M24 128 C70 120 110 132 150 126\" stroke-dasharray=\"1 9\" stroke-width=\"3\"></path><ellipse cx=\"232\" cy=\"132\" rx=\"50\" ry=\"6\" transform=\"rotate(-6 232 132)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(216 106) rotate(0) scale(1 1)\"><path d=\"M-44 14 C-30 12 30 12 40 14 C48 16 46 24 38 24 L-40 24 C-48 24 -50 16 -44 14 Z\" fill=\"#FFFFFE\"></path><path d=\"M-40 16 C-44 6 -46 0 -48 -6\" fill=\"none\"></path><path d=\"M-48 -6 L-54 -20 M-44 -4 L-42 -20\" stroke-width=\"1.8\"></path><circle cx=\"-54\" cy=\"-21\" r=\"3\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"-42\" cy=\"-21\" r=\"3\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"2\" cy=\"-8\" r=\"24\" fill=\"#FFFFFE\"></circle><path d=\"M2 -8 C10 -8 10 4 0 4 C-12 4 -12 -16 4 -18 C20 -20 24 4 8 12\" stroke-width=\"2\"></path><path d=\"M-46 6 C-44 8 -42 8 -40 6\" stroke-width=\"1.6\"></path></g><ellipse cx=\"310\" cy=\"136\" rx=\"26\" ry=\"5\" transform=\"rotate(-6 310 136)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(300 100) rotate(4) scale(0.9 0.9)\"><path d=\"M-24 30 L24 30 L24 37 L-24 37 Z\" fill=\"#FFFFFE\"></path><path d=\"M-14 30 L-4 -28 L4 -28 L14 30 Z\" fill=\"#FFFFFE\"></path><path d=\"M-9 0 L9 0 L11 12 L-11 12 Z\" fill=\"#2340D8\"></path><path d=\"M-6 -16 L6 -16\" stroke-width=\"3\"></path></g><path d=\"M160 98 L172 98 M156 110 L170 110\" stroke-width=\"2\"></path><g transform=\"translate(250 54) rotate(0) scale(0.8 0.8)\"><path d=\"M0 0 l10 0 l-10 12 l10 0\" stroke-width=\"2.2\"></path><path d=\"M14 -14 l7 0 l-7 9 l7 0\" stroke-width=\"2\"></path></g></g></svg>",
-    q6: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q6-w11\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"14\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q6-w11)\"><ellipse cx=\"138\" cy=\"136\" rx=\"36\" ry=\"6\" transform=\"rotate(-6 138 136)\" fill=\"#1830B0\" stroke=\"none\"></ellipse><g transform=\"translate(120 96) rotate(-6) scale(1 1)\"><path d=\"M-24 -26 L24 -26 L28 26 L-28 26 Z\" fill=\"#2340D8\"></path><path d=\"M-24 -26 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6\" stroke-width=\"2\"></path><path d=\"M-10 26 L-16 42 L-26 42 M10 26 L20 40 L28 36\" stroke-width=\"2.6\"></path><circle cx=\"-8\" cy=\"-6\" r=\"2.6\" fill=\"#FFFFFF\" stroke=\"none\"></circle><circle cx=\"10\" cy=\"-6\" r=\"2.6\" fill=\"#FFFFFF\" stroke=\"none\"></circle><path d=\"M-6 4 C-2 9 4 9 8 4\" stroke-width=\"2\"></path><path d=\"M-28 -6 C-40 -2 -44 6 -46 14 M28 -6 C40 -10 46 -18 48 -26\" stroke-width=\"2.4\"></path></g><path d=\"M60 70 L80 70 M54 84 L76 84 M60 98 L78 98\" stroke-width=\"2.2\"></path><g transform=\"translate(170 48) rotate(20) scale(0.8 0.8)\"><path d=\"M0 -8 C4 -2 6 2 6 5 C6 9 3 11 0 11 C-3 11 -6 9 -6 5 C-6 2 -4 -2 0 -8 Z\" fill=\"#FFFFFF\" stroke-width=\"1.4\"></path></g><g transform=\"translate(230 110) rotate(0) scale(1 1)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
-    q7: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 160\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q7-w12\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"15\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q7-w12)\"><ellipse cx=\"158\" cy=\"140\" rx=\"56\" ry=\"7\" transform=\"rotate(-6 158 140)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(150 100) rotate(-4) scale(1 1)\"><path d=\"M-40 -22 L36 -22 L36 22 L-40 22 Z\" fill=\"#FFFFFE\"></path><path d=\"M36 -8 L44 -8 L44 8 L36 8 Z\" fill=\"#FFFFFE\"></path><path d=\"M-34 -16 L-4 -16 L-4 16 L-34 16 Z\" fill=\"#2340D8\"></path><path d=\"M14 -14 L4 2 L14 2 L6 16\" stroke-width=\"2.6\"></path><path d=\"M-40 0 C-62 0 -60 30 -84 30\"></path><path d=\"M-96 22 L-84 22 L-84 38 L-96 38 Z\" fill=\"#FFFFFE\"></path><path d=\"M-104 26 L-96 26 M-104 34 L-96 34\" stroke-width=\"2\"></path></g><path d=\"M196 64 L204 56 M206 80 L216 78 M200 116 L210 122\" stroke-width=\"2.2\"></path><g transform=\"translate(246 50) rotate(0) scale(0.8 0.8)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g></g></svg>",
-    q8: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 120\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q8-w14\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"17\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q8-w14)\"><ellipse cx=\"130\" cy=\"112\" rx=\"50\" ry=\"7\" transform=\"rotate(-6 130 112)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(108 70) rotate(-4) scale(0.9 0.9)\"><path d=\"M-40 2 C-52 -4 -50 -16 -44 -12 C-40 -8 -48 -2 -56 -6\" stroke-width=\"2\"></path><path d=\"M-22 28 L-22 44 L-12 44 L-12 30 Z\" fill=\"#FFFFFE\"></path><path d=\"M20 30 L20 44 L30 44 L30 28 Z\" fill=\"#FFFFFE\"></path><path d=\"M-40 0 C-40 -26 -16 -36 6 -36 C30 -36 46 -20 46 2 C46 24 28 34 6 34 C-18 34 -40 24 -40 0 Z\" fill=\"#FFFFFE\"></path><path d=\"M44 -8 C56 -10 58 10 46 10 Z\" fill=\"#FFFFFE\"></path><circle cx=\"49\" cy=\"-3\" r=\"1.8\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"53\" cy=\"3\" r=\"1.8\" fill=\"#2340D8\" stroke=\"none\"></circle><path d=\"M18 -32 L26 -50 L34 -30 Z\" fill=\"#FFFFFE\"></path><path d=\"M-6 -34 L14 -34\" stroke-width=\"3.4\"></path><circle cx=\"28\" cy=\"-12\" r=\"3\" fill=\"#2340D8\" stroke=\"none\"></circle><path d=\"M24 4 C28 8 32 8 34 4\" stroke-width=\"1.8\"></path></g><g transform=\"translate(170 28) rotate(30) scale(0.8 0.8)\"><path d=\"M0 -8 C4 -2 6 2 6 5 C6 9 3 11 0 11 C-3 11 -6 9 -6 5 C-6 2 -4 -2 0 -8 Z\" fill=\"#2340D8\" stroke-width=\"1.4\"></path></g><g transform=\"translate(184 42) rotate(50) scale(0.6 0.6)\"><path d=\"M0 -8 C4 -2 6 2 6 5 C6 9 3 11 0 11 C-3 11 -6 9 -6 5 C-6 2 -4 -2 0 -8 Z\" fill=\"#2340D8\" stroke-width=\"1.4\"></path></g><circle cx=\"112\" cy=\"16\" r=\"8\" fill=\"#FFFFFE\"></circle><path d=\"M108 11 l8 0 M108 14.5 l8 0 M110 11 c6 0 6 8 -1 8 l6 6\" stroke-width=\"1.8\"></path><g transform=\"translate(240 96) rotate(0) scale(0.7 0.7)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
-    q9: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q9-w15\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"18\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q9-w15)\"><ellipse cx=\"212\" cy=\"132\" rx=\"44\" ry=\"7\" transform=\"rotate(-6 212 132)\" fill=\"#1830B0\" stroke=\"none\"></ellipse><g transform=\"translate(195 92) rotate(0) scale(1 1)\"><path d=\"M-30 24 L30 24 L38 42 L-38 42 Z\" fill=\"#FFFFFF\"></path><circle cx=\"0\" cy=\"-12\" r=\"36\" fill=\"#2340D8\"></circle><path d=\"M-20 -32 C-14 -40 -4 -42 4 -42\" stroke-width=\"2\"></path><path d=\"M-6 -14 L-6 -4 M-11 -9 L-1 -9 M10 -22 L10 -16 M7 -19 L13 -19 M8 0 L8 6 M5 3 L11 3\" stroke-width=\"1.8\"></path><path d=\"M-14 4 C-6 10 6 10 14 4\" stroke-width=\"1.6\"></path></g><g transform=\"translate(130 50) rotate(0) scale(1 1)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g><g transform=\"translate(260 40) rotate(0) scale(0.8 0.8)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g><g transform=\"translate(276 100) rotate(0) scale(0.6 0.6)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g><g transform=\"translate(60 120) rotate(0) scale(0.7 0.7)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
-    q10: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q10-w16\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"19\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q10-w16)\"><ellipse cx=\"152\" cy=\"142\" rx=\"34\" ry=\"6\" transform=\"rotate(-6 152 142)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(130 74) rotate(-8) scale(0.9 0.9)\"><path d=\"M-3 30 L-3 70 L3 70 L3 30\" fill=\"#FFFFFE\"></path><path d=\"M33.3 13.8 L13.8 33.3 L-13.8 33.3 L-33.3 13.8 L-33.3 -13.8 L-13.8 -33.3 L13.8 -33.3 L33.3 -13.8 Z\" fill=\"#FFFFFE\"></path><path d=\"M26.8 11.1 L11.1 26.8 L-11.1 26.8 L-26.8 11.1 L-26.8 -11.1 L-11.1 -26.8 L11.1 -26.8 L26.8 -11.1 Z\" fill=\"#2340D8\" stroke-width=\"1.4\"></path><circle cx=\"-10\" cy=\"-6\" r=\"6\" fill=\"#FFFFFE\" stroke=\"none\"></circle><circle cx=\"10\" cy=\"-6\" r=\"6\" fill=\"#FFFFFE\" stroke=\"none\"></circle><circle cx=\"-9\" cy=\"-5\" r=\"2.6\" fill=\"#0E1330\" stroke=\"none\"></circle><circle cx=\"11\" cy=\"-5\" r=\"2.6\" fill=\"#0E1330\" stroke=\"none\"></circle><path d=\"M-12 12 C-8 8 -4 14 0 10 C4 6 8 12 12 8\" stroke-width=\"2.2\" stroke=\"#FFFFFE\"></path><path d=\"M-16 -16 L-6 -14 M16 -16 L6 -14\" stroke-width=\"2\" stroke=\"#FFFFFE\"></path></g><path d=\"M188 60 L196 52 M192 76 L204 74 M66 52 L74 60\" stroke-width=\"2.2\"></path><g transform=\"translate(84 84) rotate(0) scale(0.8 0.8)\"><path d=\"M0 -8 C4 -2 6 2 6 5 C6 9 3 11 0 11 C-3 11 -6 9 -6 5 C-6 2 -4 -2 0 -8 Z\" fill=\"#2340D8\" stroke-width=\"1.4\"></path></g><g transform=\"translate(250 120) rotate(0) scale(0.7 0.7)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
-    q11: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q11-w17\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"20\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q11-w17)\"><ellipse cx=\"136\" cy=\"134\" rx=\"46\" ry=\"6\" transform=\"rotate(-6 136 134)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(120 84) rotate(-10) scale(1 1)\"><path d=\"M-34 -10 C-56 -32 -72 -16 -60 -4 C-72 2 -60 16 -40 4 Z\" fill=\"#FFFFFE\"></path><path d=\"M34 -10 C56 -32 72 -16 60 -4 C72 2 60 16 40 4 Z\" fill=\"#FFFFFE\"></path><path d=\"M-34 -22 L34 -22 L34 24 L-34 24 Z\" fill=\"#FFFFFE\"></path><path d=\"M-34 -22 L0 4 L34 -22\"></path><path d=\"M0 2 C-4 -4 -12 -1 -8 5 L0 12 L8 5 C12 -1 4 -4 0 2 Z\" fill=\"#2340D8\"></path></g><path d=\"M196 70 C210 60 220 76 236 64 M200 92 L218 90\" stroke-width=\"2.2\"></path><g transform=\"translate(262 46) rotate(0) scale(0.8 0.8)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g><g transform=\"translate(60 46) rotate(-20) scale(0.7 0.7)\"><path d=\"M0 -8 C4 -2 6 2 6 5 C6 9 3 11 0 11 C-3 11 -6 9 -6 5 C-6 2 -4 -2 0 -8 Z\" fill=\"#2340D8\" stroke-width=\"1.4\"></path></g></g></svg>",
-    q12: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q12-w18\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"21\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q12-w18)\"><ellipse cx=\"130\" cy=\"112\" rx=\"52\" ry=\"6\" transform=\"rotate(-6 130 112)\" fill=\"#1830B0\" stroke=\"none\"></ellipse><g transform=\"translate(106 88) rotate(-6) scale(1 1)\"><path d=\"M-48 -12 L-8 -12 C-8 8 -14 18 -28 18 C-44 18 -50 4 -48 -12 Z\" fill=\"#FFFFFF\"></path><path d=\"M48 -12 L8 -12 C8 8 14 18 28 18 C44 18 50 4 48 -12 Z\" fill=\"#FFFFFF\"></path><path d=\"M-8 -8 C-4 -13 4 -13 8 -8\"></path><path d=\"M-48 -10 L-60 -18 M48 -10 L60 -18\"></path><path d=\"M-38 -6 L-28 8 M-32 -6 L-24 4\" stroke-width=\"2\" stroke=\"#2340D8\"></path><path d=\"M18 -6 L28 8 M24 -6 L32 4\" stroke-width=\"2\" stroke=\"#2340D8\"></path></g><ellipse cx=\"238\" cy=\"134\" rx=\"36\" ry=\"5\" transform=\"rotate(-6 238 134)\" fill=\"#1830B0\" stroke=\"none\"></ellipse><g transform=\"translate(222 112) rotate(8) scale(1 1)\"><path d=\"M-34 -20 L34 -20 L34 20 L-34 20 Z\" fill=\"#2340D8\"></path><path d=\"M-34 -20 L34 -20 L34 -4 L-34 -4 Z\" fill=\"#FFFFFF\"></path><path d=\"M-20 10 C-12 4 -4 14 4 7 C8 4 14 10 20 7\" stroke-width=\"2\"></path></g><g transform=\"translate(290 60) rotate(0) scale(0.8 0.8)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g><g transform=\"translate(40 130) rotate(0) scale(0.6 0.6)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
-    intro2: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 230\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"i2-w5\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"8\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#i2-w5)\"><g transform=\"translate(40 4) rotate(0) scale(0.88 0.88)\"><ellipse cx=\"118\" cy=\"226\" rx=\"62\" ry=\"8\" transform=\"rotate(-6 118 226)\" fill=\"#1830B0\" stroke=\"none\"></ellipse><path d=\"M140 186 C162 182 182 162 186 138 C190 124 180 118 174 128 C166 150 154 164 138 170\" fill=\"#2340D8\"></path><path d=\"M70 96 C56 124 54 164 60 196 C62 212 76 220 104 220 C132 220 146 212 148 196 C154 164 152 124 138 96 Z\" fill=\"#2340D8\"></path><path d=\"M100 168 C102 171 106 171 107 168\" stroke-width=\"1.8\"></path><path d=\"M66 214 C58 216 56 226 66 226 L92 226 C96 220 92 214 86 212\" fill=\"#2340D8\"></path><path d=\"M72 220 L72 226 M80 220 L80 226\" stroke-width=\"1.6\"></path><path d=\"M142 214 C150 216 152 226 142 226 L116 226 C112 220 116 214 122 212\" fill=\"#2340D8\"></path><path d=\"M136 220 L136 226 M128 220 L128 226\" stroke-width=\"1.6\"></path><path d=\"M136 110 C152 104 164 88 166 70\" fill=\"none\"></path><path d=\"M140 120 C158 114 172 96 176 76\" fill=\"none\"></path><path d=\"M162 72 C156 60 166 50 174 56 C176 46 188 48 186 58 C192 58 194 68 186 74 C180 80 170 80 164 76 Z\" fill=\"#2340D8\"></path><path d=\"M190 40 L196 32 M196 52 L206 50 M184 32 L186 24\" stroke-width=\"2.2\"></path><path d=\"M74 112 C62 120 56 130 56 142\" fill=\"none\"></path><g transform=\"translate(46 132) rotate(-6) scale(0.5 0.5)\"><path d=\"M-30 -40 L-24 44 L24 44 L30 -40 Z\" fill=\"#2340D8\"></path><path d=\"M-28 -8 L28 -8 L26 18 L-26 18 Z\" fill=\"#FFFFFF\"></path><path d=\"M-36 -40 C-36 -52 36 -52 36 -40 Z\" fill=\"#2340D8\"></path><path d=\"M-14 -50 C-12 -57 12 -57 14 -50\"></path></g><path d=\"M36 140 C28 142 28 154 38 156 C48 158 56 152 54 144 C52 138 44 138 36 140 Z\" fill=\"#2340D8\"></path><path d=\"M38 146 L46 146 M38 151 L46 151\" stroke-width=\"1.4\"></path><path d=\"M64 60 C54 58 52 72 62 76\" fill=\"#2340D8\"></path><path d=\"M144 58 C154 56 156 70 146 74\" fill=\"#2340D8\"></path><path d=\"M62 72 C60 48 80 36 104 36 C128 36 146 48 146 70 C146 92 130 104 104 104 C78 104 62 94 62 72 Z\" fill=\"#2340D8\"></path><path d=\"M84 66 C87 61 92 61 95 66 M113 66 C116 61 121 61 124 66\" stroke-width=\"2.4\"></path><path d=\"M99 74 C99 70 109 70 109 74 C109 78 105 80 104 80 C103 80 99 78 99 74 Z\" fill=\"#FFFFFF\" stroke-width=\"1.6\"></path><path d=\"M104 80 L104 84 M96 84 C99 89 103 89 104 84 C105 89 109 89 112 84\" stroke-width=\"2\"></path><path d=\"M84 78 L66 75 M84 83 L67 86 M124 78 L142 75 M124 83 L141 86\" stroke-width=\"1.6\"></path><path d=\"M28 60 C40 66 58 62 78 55 L70 46 C54 46 38 52 28 60 Z\" fill=\"#FFFFFF\"></path><path d=\"M66 54 C64 28 84 14 106 14 C130 14 146 30 146 52 C122 44 92 44 66 54 Z\" fill=\"#FFFFFF\"></path><path d=\"M106 14 C102 26 100 38 100 46 M84 20 C80 30 80 40 82 48 M128 20 C130 30 130 40 128 47\" stroke-width=\"1.8\" stroke=\"#2340D8\"></path><circle cx=\"106\" cy=\"12\" r=\"4\" fill=\"#FFFFFF\"></circle><circle cx=\"90\" cy=\"26\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"96\" cy=\"34\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"88\" cy=\"38\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"116\" cy=\"24\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"122\" cy=\"32\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"114\" cy=\"36\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"136\" cy=\"34\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"74\" cy=\"40\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle></g><ellipse cx=\"276\" cy=\"206\" rx=\"40\" ry=\"6\" transform=\"rotate(-6 276 206)\" fill=\"#1830B0\" stroke=\"none\"></ellipse><g transform=\"translate(262 140) rotate(8) scale(1.0 1.0)\"><path d=\"M-30 -40 L30 -40 L30 40 L-30 40 Z\" fill=\"#2340D8\"></path><path d=\"M-20 -22 l4 4 l8 -8\" stroke-width=\"2\"></path><path d=\"M-2 -22 L20 -22\" stroke-width=\"1.8\"></path><path d=\"M-20 -2 l4 4 l8 -8\" stroke-width=\"2\"></path><path d=\"M-2 -2 L20 -2\" stroke-width=\"1.8\"></path><path d=\"M-20 18 l4 4 l8 -8\" stroke-width=\"2\"></path><path d=\"M-2 18 L20 18\" stroke-width=\"1.8\"></path></g><g transform=\"translate(322 140) rotate(28) scale(0.9 0.9)\"><path d=\"M-6 -46 L6 -46 L6 30 L0 44 L-6 30 Z\" fill=\"#2340D8\"></path><path d=\"M-6 -46 L6 -46 L6 -36 L-6 -36 Z\" fill=\"#FFFFFF\"></path><path d=\"M-6 30 L6 30\" stroke-width=\"1.6\"></path><path d=\"M-2 38 L2 38 L0 44 Z\" fill=\"#FFFFFF\" stroke-width=\"1\"></path></g><g transform=\"translate(352 40) rotate(0) scale(0.8 0.8)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g><g transform=\"translate(230 60) rotate(0) scale(1 1)\"><path d=\"M0 -8 C4 -2 6 2 6 5 C6 9 3 11 0 11 C-3 11 -6 9 -6 5 C-6 2 -4 -2 0 -8 Z\" fill=\"#FFFFFF\" stroke-width=\"1.4\"></path></g></g></svg>",
-    intro1Hero: "<svg aria-hidden=\"true\" focusable=\"false\" width=\"0\" height=\"0\" style=\"position: absolute\"><filter id=\"i1-st\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"4\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.6\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></svg><div style=\"position: relative; height: 380px; background: #F3F5FE; border-radius: 0 0 36px 36px; display: flex; align-items: center; justify-content: center; overflow: hidden\"><div style=\"position: absolute; left: 20px; top: 30px\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:block;overflow:visible\"><defs><filter id=\"i1-w1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"4\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"2.6\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#i1-w1)\"><path d=\"M10 4 L10 16 M4 10 L16 10\" stroke-width=\"2\"></path></g></svg></div><div style=\"position: absolute; right: 34px; top: 58px\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:block;overflow:visible\"><defs><filter id=\"i1-w2\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"5\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"2.6\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#i1-w2)\"><path d=\"M10 4 L10 16 M4 10 L16 10\" stroke-width=\"2\"></path></g></svg></div><div style=\"margin-top: -20px\"><div style=\"position: relative; width: 300px; height: 186px; box-sizing: border-box; padding: 22px 22px 20px; border-radius: 24px; background: #2340D8; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; transform: rotate(-4deg); box-shadow: 0 24px 48px -20px rgba(35,64,216,0.55)\"><div style=\"display: flex; justify-content: space-between; align-items: center\"><span style=\"font-size: 20px; font-weight: 600; letter-spacing: -0.02em\">Otter Pass</span><span style=\"font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.6)\">Bengaluru</span></div><div style=\"display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"#2340D8\" stroke=\"#2340D8\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#2340D8\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"#2340D8\" stroke=\"#2340D8\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#2340D8\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"#2340D8\" stroke=\"#2340D8\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#2340D8\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path></g></svg></div><div style=\"display: flex; justify-content: space-between; align-items: flex-end\"><div><div style=\"font-size: 11px; font-weight: 600; opacity: 0.8\">Partner cafés</div><div style=\"font-size: 18px; font-weight: 600\">20+</div></div><div style=\"text-align: right\"><div style=\"font-size: 11px; font-weight: 600; opacity: 0.8\">Plan</div><div style=\"font-size: 18px; font-weight: 600\">Monthly</div></div></div></div></div><div style=\"position: absolute; right: 0; bottom: 0\"><svg width=\"120\" height=\"110\" viewBox=\"0 0 120 110\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:block;overflow:visible\"><defs><filter id=\"i1-w3\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"6\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.6\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#i1-w3)\"><ellipse cx=\"70\" cy=\"98\" rx=\"40\" ry=\"6\" transform=\"rotate(-6 70 98)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(58 76) rotate(-10) scale(0.9 0.9)\"><path d=\"M-42 10 C-48 -4 -38 -16 -26 -14 C-22 -28 -6 -32 4 -24 C14 -32 30 -26 30 -12 C42 -14 50 0 42 10 C30 20 -30 20 -42 10 Z\" fill=\"#FFFFFE\"></path><path d=\"M-26 -14 C-24 -2 -20 8 -16 15 M4 -24 C4 -10 4 4 2 17 M30 -12 C24 0 20 8 16 15\" stroke-width=\"2\"></path><path d=\"M-34 4 C-30 0 -28 6 -32 9 M36 2 C32 -2 30 4 34 7\" stroke-width=\"1.6\"></path></g><g transform=\"translate(100 30) rotate(0) scale(0.6 0.6)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g></g></svg></div></div>",
+    q1: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q1-w30\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"33\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q1-w30)\"><ellipse cx=\"120\" cy=\"128\" rx=\"40\" ry=\"7\" transform=\"rotate(-6 120 128)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(100 82) rotate(-8) scale(1 1)\"><path d=\"M-34 -26 C-42 -40 -28 -52 -16 -42 Z\" fill=\"#2340D8\"></path><path d=\"M34 -26 C42 -40 28 -52 16 -42 Z\" fill=\"#2340D8\"></path><path d=\"M-4 -36 L-4 -44 L4 -44 L4 -36\"></path><path d=\"M-20 28 L-28 42 M20 28 L28 42\"></path><circle cx=\"0\" cy=\"0\" r=\"34\" fill=\"#FFFFFE\"></circle><circle cx=\"0\" cy=\"0\" r=\"26\" fill=\"#FFFFFE\"></circle><path d=\"M0 0 L0 -17 M0 0 L12 7\" stroke-width=\"2.6\"></path><circle cx=\"0\" cy=\"0\" r=\"3\" fill=\"#2340D8\" stroke=\"none\"></circle><path d=\"M-26 -2 l4 0 M22 -2 l4 0 M-2 -24 l0 4 M-2 20 l0 4\" stroke-width=\"1.6\"></path></g><g transform=\"translate(48 70) rotate(180) scale(1 1)\"><path d=\"M0 -8 C3 -4 3 4 0 8\"></path><path d=\"M7 -11 C11 -5 11 5 7 11\"></path></g><g transform=\"translate(150 60) rotate(0) scale(1 1)\"><path d=\"M0 -8 C3 -4 3 4 0 8\"></path><path d=\"M7 -11 C11 -5 11 5 7 11\"></path></g><g transform=\"translate(180 54) rotate(0) scale(1 1)\"><path d=\"M0 0 l10 0 l-10 12 l10 0\" stroke-width=\"2.2\"></path><path d=\"M14 -14 l7 0 l-7 9 l7 0\" stroke-width=\"2\"></path></g><g transform=\"translate(260 116) rotate(0) scale(1 1)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
+    q2: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q2-w31\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"34\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q2-w31)\"><ellipse cx=\"130\" cy=\"132\" rx=\"56\" ry=\"7\" transform=\"rotate(-6 130 132)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(108 108) rotate(-6) scale(1 1)\"><path d=\"M-48 -2 C-50 -18 -40 -28 -24 -30 L-6 -30 C4 -16 20 -10 40 -8 C50 -6 54 0 52 8 L-48 8 Z\" fill=\"#FFFFFE\"></path><path d=\"M-52 8 L52 8 C58 8 58 20 50 20 L-48 20 C-56 20 -56 8 -52 8 Z\" fill=\"#FFFFFE\"></path><path d=\"M-28 -8 C-18 -16 -4 -12 6 0 L-10 2 Z\" fill=\"#2340D8\"></path><path d=\"M-14 -24 L-2 -16 M-8 -28 L4 -20 M-20 -18 L-8 -10\" stroke-width=\"2\"></path><path d=\"M-48 14 L50 14\" stroke-width=\"1.4\"></path></g><path d=\"M30 92 L50 92 M24 104 L44 104\" stroke-width=\"2.2\"></path><ellipse cx=\"252\" cy=\"132\" rx=\"26\" ry=\"6\" transform=\"rotate(-6 252 132)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(234 92) rotate(10) scale(1 1)\"><path d=\"M-18 -32 L18 -32 L18 26 l-6 6 l-6 -6 l-6 6 l-6 -6 l-6 6 l-6 -6 Z\" fill=\"#FFFFFE\"></path><path d=\"M-10 -20 L10 -20 M-10 -10 L6 -10 M-10 0 L10 0 M-10 12 L2 12\" stroke-width=\"1.8\"></path><path d=\"M4 12 L10 12\" stroke-width=\"3\"></path></g><g transform=\"translate(300 120) rotate(0) scale(0.6 0.6)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
+    q3: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q3-w32\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"35\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q3-w32)\"><path d=\"M204 104 L220 99\" stroke-width=\"2.4\"></path><path d=\"M190 78 L201 67\" stroke-width=\"2.4\"></path><path d=\"M164 64 L169 48\" stroke-width=\"2.4\"></path><path d=\"M136 64 L131 48\" stroke-width=\"2.4\"></path><path d=\"M110 78 L99 67\" stroke-width=\"2.4\"></path><path d=\"M96 104 L80 99\" stroke-width=\"2.4\"></path><path d=\"M104 118 C104 90 126 72 150 72 C174 72 196 90 196 118 Z\" fill=\"#2340D8\"></path><path d=\"M134 100 C138 96 142 96 146 100 M154 100 C158 96 162 96 166 100\" stroke-width=\"2\"></path><path d=\"M142 108 C146 112 154 112 158 108\" stroke-width=\"2\"></path><path d=\"M24 120 C120 116 250 124 366 118\"></path><ellipse cx=\"286\" cy=\"118\" rx=\"30\" ry=\"5\" transform=\"rotate(-6 286 118)\" fill=\"#1830B0\" stroke=\"none\"></ellipse><g transform=\"translate(270 96) rotate(0) scale(0.5 0.5)\"><path d=\"M-38 -38 L-33 34 C-32 43 32 43 33 34 L38 -38 Z\" fill=\"#2340D8\"></path><path d=\"M36 -24 C66 -26 68 22 34 20\" fill=\"none\"></path><path d=\"M35 -11 C52 -11 52 9 34 8\"></path><path d=\"M-38 -38 C-20 -30 20 -30 38 -38 C20 -46 -20 -46 -38 -38 Z\" fill=\"#2340D8\"></path><path d=\"M-31 -37.5 C-15 -32 15 -32 31 -37.5 C15 -43 -15 -43 -31 -37.5 Z\" fill=\"#FFFFFF\"></path></g><path d=\"M264 64 c-7 -7 7 -12 0 -20 c-7 -7 6 -11 1 -18\" stroke-width=\"2.6\"></path><g transform=\"translate(40 70) rotate(0) scale(0.7 0.7)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
+    q4: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q4-w33\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"36\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q4-w33)\"><ellipse cx=\"104\" cy=\"136\" rx=\"40\" ry=\"6\" transform=\"rotate(-6 104 136)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(84 86) rotate(0) scale(1 1)\"><path d=\"M-30 46 L-18 -38 M30 46 L18 -38\" stroke-width=\"2.6\"></path><path d=\"M-24 -34 L24 -34 L28 28 L-28 28 Z\" fill=\"#FFFFFE\"></path><path d=\"M-14 -22 C-8 -26 -2 -18 4 -22 C8 -24 12 -20 14 -22\" stroke-width=\"2\"></path><path d=\"M-16 -8 L12 -8 M-16 2 L6 2 M-16 12 L14 12\" stroke-width=\"1.8\"></path><path d=\"M8 2 L14 2\" stroke-width=\"3\"></path></g><ellipse cx=\"212\" cy=\"130\" rx=\"48\" ry=\"7\" transform=\"rotate(-6 212 130)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(196 106) rotate(-6) scale(1 1)\"><path d=\"M-42 10 C-48 -4 -38 -16 -26 -14 C-22 -28 -6 -32 4 -24 C14 -32 30 -26 30 -12 C42 -14 50 0 42 10 C30 20 -30 20 -42 10 Z\" fill=\"#FFFFFE\"></path><path d=\"M-26 -14 C-24 -2 -20 8 -16 15 M4 -24 C4 -10 4 4 2 17 M30 -12 C24 0 20 8 16 15\" stroke-width=\"2\"></path><path d=\"M-34 4 C-30 0 -28 6 -32 9 M36 2 C32 -2 30 4 34 7\" stroke-width=\"1.6\"></path></g><path d=\"M190 74 c-7 -7 7 -12 0 -20 c-7 -7 6 -11 1 -18\" stroke-width=\"2.6\"></path><g transform=\"translate(270 52) rotate(0) scale(1 1)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g><g transform=\"translate(286 120) rotate(0) scale(0.7 0.7)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
+    q5: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 130\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q5-w34\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"37\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q5-w34)\"><ellipse cx=\"122\" cy=\"120\" rx=\"52\" ry=\"7\" transform=\"rotate(-6 122 120)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(100 82) rotate(-4) scale(0.9 0.9)\"><path d=\"M-46 -36 L28 -36 L34 -24\" stroke-width=\"2.2\"></path><path d=\"M-46 -24 L40 -24 C46 -24 48 -20 48 -14 L48 30 C48 36 44 38 38 38 L-46 38 Z\" fill=\"#FFFFFE\"></path><path d=\"M26 2 L48 2 L48 18 L26 18 Z\" fill=\"#2340D8\"></path><circle cx=\"32\" cy=\"10\" r=\"2\" fill=\"#2340D8\" stroke=\"none\"></circle></g><g transform=\"translate(186 40) rotate(14) scale(1 1)\"><path d=\"M0 0 C-14 -18 -28 -8 -18 4 C-26 10 -14 20 0 6 Z\" fill=\"#FFFFFE\"></path><path d=\"M0 0 C14 -18 28 -8 18 4 C26 10 14 20 0 6 Z\" fill=\"#FFFFFE\"></path><ellipse cx=\"0\" cy=\"4\" rx=\"3\" ry=\"9\" fill=\"#2340D8\" stroke=\"none\"></ellipse><path d=\"M-1 -4 C-4 -12 -8 -14 -10 -16 M1 -4 C4 -12 8 -14 10 -16\" stroke-width=\"1.4\"></path></g><path d=\"M120 50 C140 30 150 60 172 46\" stroke-dasharray=\"1 7\" stroke-width=\"2.4\"></path><g transform=\"translate(230 80) rotate(20) scale(0.7 0.7)\"><path d=\"M0 -8 C4 -2 6 2 6 5 C6 9 3 11 0 11 C-3 11 -6 9 -6 5 C-6 2 -4 -2 0 -8 Z\" fill=\"#2340D8\" stroke-width=\"1.4\"></path></g><g transform=\"translate(250 108) rotate(0) scale(0.6 0.6)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
+    q6: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q6-w35\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"38\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q6-w35)\"><path d=\"M24 128 C70 120 110 132 150 126\" stroke-dasharray=\"1 9\" stroke-width=\"3\"></path><ellipse cx=\"232\" cy=\"132\" rx=\"50\" ry=\"6\" transform=\"rotate(-6 232 132)\" fill=\"#1830B0\" stroke=\"none\"></ellipse><g transform=\"translate(216 106) rotate(0) scale(1 1)\"><path d=\"M-44 14 C-30 12 30 12 40 14 C48 16 46 24 38 24 L-40 24 C-48 24 -50 16 -44 14 Z\" fill=\"#2340D8\"></path><path d=\"M-40 16 C-44 6 -46 0 -48 -6\" fill=\"none\"></path><path d=\"M-48 -6 L-54 -20 M-44 -4 L-42 -20\" stroke-width=\"1.8\"></path><circle cx=\"-54\" cy=\"-21\" r=\"3\" fill=\"#FFFFFF\" stroke=\"none\"></circle><circle cx=\"-42\" cy=\"-21\" r=\"3\" fill=\"#FFFFFF\" stroke=\"none\"></circle><circle cx=\"2\" cy=\"-8\" r=\"24\" fill=\"#2340D8\"></circle><path d=\"M2 -8 C10 -8 10 4 0 4 C-12 4 -12 -16 4 -18 C20 -20 24 4 8 12\" stroke-width=\"2\"></path><path d=\"M-46 6 C-44 8 -42 8 -40 6\" stroke-width=\"1.6\"></path></g><ellipse cx=\"310\" cy=\"136\" rx=\"26\" ry=\"5\" transform=\"rotate(-6 310 136)\" fill=\"#1830B0\" stroke=\"none\"></ellipse><g transform=\"translate(300 100) rotate(4) scale(0.9 0.9)\"><path d=\"M-24 30 L24 30 L24 37 L-24 37 Z\" fill=\"#2340D8\"></path><path d=\"M-14 30 L-4 -28 L4 -28 L14 30 Z\" fill=\"#2340D8\"></path><path d=\"M-9 0 L9 0 L11 12 L-11 12 Z\" fill=\"#FFFFFF\"></path><path d=\"M-6 -16 L6 -16\" stroke-width=\"3\"></path></g><path d=\"M160 98 L172 98 M156 110 L170 110\" stroke-width=\"2\"></path><g transform=\"translate(250 54) rotate(0) scale(0.8 0.8)\"><path d=\"M0 0 l10 0 l-10 12 l10 0\" stroke-width=\"2.2\"></path><path d=\"M14 -14 l7 0 l-7 9 l7 0\" stroke-width=\"2\"></path></g></g></svg>",
+    q7: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q7-w36\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"39\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q7-w36)\"><ellipse cx=\"176\" cy=\"134\" rx=\"84\" ry=\"8\" transform=\"rotate(-6 176 134)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(150 114) rotate(0) scale(1 1)\"><path d=\"M-80 22 C-44 36 44 36 80 22 C44 10 -44 10 -80 22 Z\" fill=\"#FFFFFE\"></path></g><g transform=\"translate(150 92) rotate(0) scale(0.55 0.55)\"><path d=\"M-38 -38 L-33 34 C-32 43 32 43 33 34 L38 -38 Z\" fill=\"#FFFFFE\"></path><path d=\"M36 -24 C66 -26 68 22 34 20\" fill=\"none\"></path><path d=\"M35 -11 C52 -11 52 9 34 8\"></path><path d=\"M-38 -38 C-20 -30 20 -30 38 -38 C20 -46 -20 -46 -38 -38 Z\" fill=\"#FFFFFE\"></path><path d=\"M-31 -37.5 C-15 -32 15 -32 31 -37.5 C15 -43 -15 -43 -31 -37.5 Z\" fill=\"#2340D8\"></path></g><path d=\"M146 58 c-7 -7 7 -12 0 -20 c-7 -7 6 -11 1 -18\" stroke-width=\"2.6\"></path><g transform=\"translate(238 46) rotate(24) scale(0.85 0.85)\"><path d=\"M-58 0 C-58 -42 -30 -62 0 -62 C30 -62 58 -42 58 0 Z\" fill=\"#FFFFFE\"></path><path d=\"M-64 0 L64 0\" stroke-width=\"3\"></path><circle cx=\"0\" cy=\"-68\" r=\"6\" fill=\"#FFFFFE\"></circle><path d=\"M-32 -40 C-26 -48 -18 -52 -10 -54\" stroke-width=\"2\"></path></g><g transform=\"translate(96 54) rotate(0) scale(0.9 0.9)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g><g transform=\"translate(204 92) rotate(0) scale(0.6 0.6)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g><path d=\"M196 22 L204 14 M214 30 L226 28\" stroke-width=\"2.2\"></path></g></svg>",
+    q8: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 160\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q8-w37\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"40\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q8-w37)\"><ellipse cx=\"158\" cy=\"140\" rx=\"56\" ry=\"7\" transform=\"rotate(-6 158 140)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(150 100) rotate(-4) scale(1 1)\"><path d=\"M-40 -22 L36 -22 L36 22 L-40 22 Z\" fill=\"#FFFFFE\"></path><path d=\"M36 -8 L44 -8 L44 8 L36 8 Z\" fill=\"#FFFFFE\"></path><path d=\"M-34 -16 L-4 -16 L-4 16 L-34 16 Z\" fill=\"#2340D8\"></path><path d=\"M14 -14 L4 2 L14 2 L6 16\" stroke-width=\"2.6\"></path><path d=\"M-40 0 C-62 0 -60 30 -84 30\"></path><path d=\"M-96 22 L-84 22 L-84 38 L-96 38 Z\" fill=\"#FFFFFE\"></path><path d=\"M-104 26 L-96 26 M-104 34 L-96 34\" stroke-width=\"2\"></path></g><path d=\"M196 64 L204 56 M206 80 L216 78 M200 116 L210 122\" stroke-width=\"2.2\"></path><g transform=\"translate(246 50) rotate(0) scale(0.8 0.8)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g></g></svg>",
+    q9: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 120\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q9-w38\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"41\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q9-w38)\"><ellipse cx=\"130\" cy=\"112\" rx=\"50\" ry=\"7\" transform=\"rotate(-6 130 112)\" fill=\"#1830B0\" stroke=\"none\"></ellipse><g transform=\"translate(108 70) rotate(-4) scale(0.9 0.9)\"><path d=\"M-40 2 C-52 -4 -50 -16 -44 -12 C-40 -8 -48 -2 -56 -6\" stroke-width=\"2\"></path><path d=\"M-22 28 L-22 44 L-12 44 L-12 30 Z\" fill=\"#2340D8\"></path><path d=\"M20 30 L20 44 L30 44 L30 28 Z\" fill=\"#2340D8\"></path><path d=\"M-40 0 C-40 -26 -16 -36 6 -36 C30 -36 46 -20 46 2 C46 24 28 34 6 34 C-18 34 -40 24 -40 0 Z\" fill=\"#2340D8\"></path><path d=\"M44 -8 C56 -10 58 10 46 10 Z\" fill=\"#2340D8\"></path><circle cx=\"49\" cy=\"-3\" r=\"1.8\" fill=\"#FFFFFF\" stroke=\"none\"></circle><circle cx=\"53\" cy=\"3\" r=\"1.8\" fill=\"#FFFFFF\" stroke=\"none\"></circle><path d=\"M18 -32 L26 -50 L34 -30 Z\" fill=\"#2340D8\"></path><path d=\"M-6 -34 L14 -34\" stroke-width=\"3.4\"></path><circle cx=\"28\" cy=\"-12\" r=\"3\" fill=\"#FFFFFF\" stroke=\"none\"></circle><path d=\"M24 4 C28 8 32 8 34 4\" stroke-width=\"1.8\"></path></g><g transform=\"translate(170 28) rotate(30) scale(0.8 0.8)\"><path d=\"M0 -8 C4 -2 6 2 6 5 C6 9 3 11 0 11 C-3 11 -6 9 -6 5 C-6 2 -4 -2 0 -8 Z\" fill=\"#FFFFFF\" stroke-width=\"1.4\"></path></g><g transform=\"translate(184 42) rotate(50) scale(0.6 0.6)\"><path d=\"M0 -8 C4 -2 6 2 6 5 C6 9 3 11 0 11 C-3 11 -6 9 -6 5 C-6 2 -4 -2 0 -8 Z\" fill=\"#FFFFFF\" stroke-width=\"1.4\"></path></g><circle cx=\"112\" cy=\"16\" r=\"8\" fill=\"#2340D8\"></circle><path d=\"M108 11 l8 0 M108 14.5 l8 0 M110 11 c6 0 6 8 -1 8 l6 6\" stroke-width=\"1.8\"></path><g transform=\"translate(240 96) rotate(0) scale(0.7 0.7)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
+    q10: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q10-w39\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"42\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q10-w39)\"><ellipse cx=\"152\" cy=\"142\" rx=\"34\" ry=\"6\" transform=\"rotate(-6 152 142)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(130 74) rotate(-8) scale(0.9 0.9)\"><path d=\"M-3 30 L-3 70 L3 70 L3 30\" fill=\"#FFFFFE\"></path><path d=\"M33.3 13.8 L13.8 33.3 L-13.8 33.3 L-33.3 13.8 L-33.3 -13.8 L-13.8 -33.3 L13.8 -33.3 L33.3 -13.8 Z\" fill=\"#FFFFFE\"></path><path d=\"M26.8 11.1 L11.1 26.8 L-11.1 26.8 L-26.8 11.1 L-26.8 -11.1 L-11.1 -26.8 L11.1 -26.8 L26.8 -11.1 Z\" fill=\"#2340D8\" stroke-width=\"1.4\"></path><circle cx=\"-10\" cy=\"-6\" r=\"6\" fill=\"#FFFFFE\" stroke=\"none\"></circle><circle cx=\"10\" cy=\"-6\" r=\"6\" fill=\"#FFFFFE\" stroke=\"none\"></circle><circle cx=\"-9\" cy=\"-5\" r=\"2.6\" fill=\"#0E1330\" stroke=\"none\"></circle><circle cx=\"11\" cy=\"-5\" r=\"2.6\" fill=\"#0E1330\" stroke=\"none\"></circle><path d=\"M-12 12 C-8 8 -4 14 0 10 C4 6 8 12 12 8\" stroke-width=\"2.2\" stroke=\"#FFFFFE\"></path><path d=\"M-16 -16 L-6 -14 M16 -16 L6 -14\" stroke-width=\"2\" stroke=\"#FFFFFE\"></path></g><path d=\"M188 60 L196 52 M192 76 L204 74 M66 52 L74 60\" stroke-width=\"2.2\"></path><g transform=\"translate(84 84) rotate(0) scale(0.8 0.8)\"><path d=\"M0 -8 C4 -2 6 2 6 5 C6 9 3 11 0 11 C-3 11 -6 9 -6 5 C-6 2 -4 -2 0 -8 Z\" fill=\"#2340D8\" stroke-width=\"1.4\"></path></g><g transform=\"translate(250 120) rotate(0) scale(0.7 0.7)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
+    q11: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 390 150\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"q11-w40\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"43\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#q11-w40)\"><ellipse cx=\"136\" cy=\"134\" rx=\"46\" ry=\"6\" transform=\"rotate(-6 136 134)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(120 84) rotate(-10) scale(1 1)\"><path d=\"M-34 -10 C-56 -32 -72 -16 -60 -4 C-72 2 -60 16 -40 4 Z\" fill=\"#FFFFFE\"></path><path d=\"M34 -10 C56 -32 72 -16 60 -4 C72 2 60 16 40 4 Z\" fill=\"#FFFFFE\"></path><path d=\"M-34 -22 L34 -22 L34 24 L-34 24 Z\" fill=\"#FFFFFE\"></path><path d=\"M-34 -22 L0 4 L34 -22\"></path><path d=\"M0 2 C-4 -4 -12 -1 -8 5 L0 12 L8 5 C12 -1 4 -4 0 2 Z\" fill=\"#2340D8\"></path></g><path d=\"M196 70 C210 60 220 76 236 64 M200 92 L218 90\" stroke-width=\"2.2\"></path><g transform=\"translate(262 46) rotate(0) scale(0.8 0.8)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g><g transform=\"translate(60 46) rotate(-20) scale(0.7 0.7)\"><path d=\"M0 -8 C4 -2 6 2 6 5 C6 9 3 11 0 11 C-3 11 -6 9 -6 5 C-6 2 -4 -2 0 -8 Z\" fill=\"#2340D8\" stroke-width=\"1.4\"></path></g></g></svg>",
+    intro1Hero: "<svg aria-hidden=\"true\" focusable=\"false\" width=\"0\" height=\"0\" style=\"position: absolute\"><filter id=\"i1-st\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.09\" numOctaves=\"2\" seed=\"4\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.6\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></svg><div style=\"position: relative; height: 380px; background: #F3F5FE; border-radius: 0 0 36px 36px; display: flex; align-items: center; justify-content: center; overflow: hidden\"><div style=\"position: absolute; left: 20px; top: 30px\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:block;overflow:visible\"><defs><filter id=\"i1-w1\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"4\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"2.6\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#i1-w1)\"><path d=\"M10 4 L10 16 M4 10 L16 10\" stroke-width=\"2\"></path></g></svg></div><div style=\"position: absolute; right: 34px; top: 58px\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:block;overflow:visible\"><defs><filter id=\"i1-w2\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"5\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"2.6\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#i1-w2)\"><path d=\"M10 4 L10 16 M4 10 L16 10\" stroke-width=\"2\"></path></g></svg></div><div style=\"margin-top: -20px\"><div style=\"position: relative; width: 300px; height: 186px; box-sizing: border-box; padding: 22px 22px 20px; border-radius: 24px; background: #2340D8; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; transform: rotate(-4deg); box-shadow: 0 24px 48px -20px rgba(35,64,216,0.55)\"><div style=\"display: flex; justify-content: space-between; align-items: center\"><span style=\"font-size: 20px; font-weight: 600; letter-spacing: -0.02em\">Otter Pass</span><span style=\"font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.6)\">Bengaluru</span></div><div style=\"display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"#2340D8\" stroke=\"#2340D8\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#2340D8\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"#2340D8\" stroke=\"#2340D8\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#2340D8\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"#2340D8\" stroke=\"#2340D8\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#2340D8\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path></g></svg><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><g filter=\"url(#i1-st)\"><path d=\"M12 3.2 C17.2 3 21 7 20.8 12.2 C20.6 17.4 16.6 21 11.6 20.8 C6.6 20.6 3 16.8 3.2 11.8 C3.4 7 7 3.4 12 3.2 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M8 10 L9 16 C9.4 17.6 14.6 17.6 15 16 L16 10 Z\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path><path d=\"M16 11.4 C18.4 11.4 18.4 14.6 15.6 14.6\" stroke=\"#FFFFFF\" stroke-width=\"1.4\"></path></g></svg></div><div style=\"display: flex; justify-content: space-between; align-items: flex-end\"><div><div style=\"font-size: 11px; font-weight: 600; opacity: 0.8\">Partner spots</div><div style=\"font-size: 18px; font-weight: 600\">20+</div></div><div style=\"text-align: right\"><div style=\"font-size: 11px; font-weight: 600; opacity: 0.8\">Plan</div><div style=\"font-size: 18px; font-weight: 600\">Monthly</div></div></div></div></div><div style=\"position: absolute; right: 0; bottom: 0\"><svg width=\"120\" height=\"110\" viewBox=\"0 0 120 110\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:block;overflow:visible\"><defs><filter id=\"i1-w3\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"6\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.6\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#i1-w3)\"><ellipse cx=\"70\" cy=\"98\" rx=\"40\" ry=\"6\" transform=\"rotate(-6 70 98)\" fill=\"#2340D9\" stroke=\"none\"></ellipse><g transform=\"translate(58 76) rotate(-10) scale(0.9 0.9)\"><path d=\"M-42 10 C-48 -4 -38 -16 -26 -14 C-22 -28 -6 -32 4 -24 C14 -32 30 -26 30 -12 C42 -14 50 0 42 10 C30 20 -30 20 -42 10 Z\" fill=\"#FFFFFE\"></path><path d=\"M-26 -14 C-24 -2 -20 8 -16 15 M4 -24 C4 -10 4 4 2 17 M30 -12 C24 0 20 8 16 15\" stroke-width=\"2\"></path><path d=\"M-34 4 C-30 0 -28 6 -32 9 M36 2 C32 -2 30 4 34 7\" stroke-width=\"1.6\"></path></g><g transform=\"translate(100 30) rotate(0) scale(0.6 0.6)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g></g></svg></div></div>",
     intro1Underline: "<svg aria-hidden=\"true\" focusable=\"false\" width=\"270\" height=\"18\" viewBox=\"0 0 200 14\" fill=\"none\" stroke=\"#2340D8\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:block;overflow:visible\"><defs><filter id=\"i1u-w4\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"7\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.6\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#i1u-w4)\"><path d=\"M3 9 C40 3 90 13 130 7 C160 3 185 6 197 9\" stroke-width=\"2.4\"></path></g></svg>",
     thanksConfetti: "<svg aria-hidden=\"true\" focusable=\"false\" class=\"confetti\" width=\"390\" height=\"400\" viewBox=\"0 0 390 400\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"display:block;overflow:visible\"><defs><filter id=\"thanksc-w19\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"22\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"2.6\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#thanksc-w19)\"><path d=\"M30 120 l6 -8\" stroke-width=\"2.2\"></path><path d=\"M350 90 l-8 6\" stroke-width=\"2.2\"></path><path d=\"M40 300 l10 2\" stroke-width=\"2.2\"></path><path d=\"M342 260 l-6 -8\" stroke-width=\"2.2\"></path><path d=\"M70 60 C76 66 82 62 86 68\" stroke-width=\"2.2\"></path><path d=\"M300 50 C306 56 312 52 316 58\" stroke-width=\"2.2\"></path></g></svg>",
     thanks: "<svg aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 60 390 300\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"art\"><defs><filter id=\"thanks-w20\" x=\"-10%\" y=\"-10%\" width=\"120%\" height=\"120%\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.04\" numOctaves=\"2\" seed=\"23\" result=\"n\"></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"n\" scale=\"1.8\" xChannelSelector=\"R\" yChannelSelector=\"G\"></feDisplacementMap></filter></defs><g filter=\"url(#thanks-w20)\"><g transform=\"translate(80 74) rotate(0) scale(1.12 1.12)\"><ellipse cx=\"118\" cy=\"226\" rx=\"62\" ry=\"8\" transform=\"rotate(-6 118 226)\" fill=\"#1830B0\" stroke=\"none\"></ellipse><path d=\"M140 186 C162 182 182 162 186 138 C190 124 180 118 174 128 C166 150 154 164 138 170\" fill=\"#2340D8\"></path><path d=\"M70 96 C56 124 54 164 60 196 C62 212 76 220 104 220 C132 220 146 212 148 196 C154 164 152 124 138 96 Z\" fill=\"#2340D8\"></path><path d=\"M100 168 C102 171 106 171 107 168\" stroke-width=\"1.8\"></path><path d=\"M66 214 C58 216 56 226 66 226 L92 226 C96 220 92 214 86 212\" fill=\"#2340D8\"></path><path d=\"M72 220 L72 226 M80 220 L80 226\" stroke-width=\"1.6\"></path><path d=\"M142 214 C150 216 152 226 142 226 L116 226 C112 220 116 214 122 212\" fill=\"#2340D8\"></path><path d=\"M136 220 L136 226 M128 220 L128 226\" stroke-width=\"1.6\"></path><path d=\"M136 110 C152 104 164 88 166 70\" fill=\"none\"></path><path d=\"M140 120 C158 114 172 96 176 76\" fill=\"none\"></path><path d=\"M162 72 C156 60 166 50 174 56 C176 46 188 48 186 58 C192 58 194 68 186 74 C180 80 170 80 164 76 Z\" fill=\"#2340D8\"></path><path d=\"M190 40 L196 32 M196 52 L206 50 M184 32 L186 24\" stroke-width=\"2.2\"></path><path d=\"M74 112 C62 120 56 130 56 142\" fill=\"none\"></path><g transform=\"translate(46 132) rotate(-6) scale(0.5 0.5)\"><path d=\"M-30 -40 L-24 44 L24 44 L30 -40 Z\" fill=\"#2340D8\"></path><path d=\"M-28 -8 L28 -8 L26 18 L-26 18 Z\" fill=\"#FFFFFF\"></path><path d=\"M-36 -40 C-36 -52 36 -52 36 -40 Z\" fill=\"#2340D8\"></path><path d=\"M-14 -50 C-12 -57 12 -57 14 -50\"></path></g><path d=\"M36 140 C28 142 28 154 38 156 C48 158 56 152 54 144 C52 138 44 138 36 140 Z\" fill=\"#2340D8\"></path><path d=\"M38 146 L46 146 M38 151 L46 151\" stroke-width=\"1.4\"></path><path d=\"M64 60 C54 58 52 72 62 76\" fill=\"#2340D8\"></path><path d=\"M144 58 C154 56 156 70 146 74\" fill=\"#2340D8\"></path><path d=\"M62 72 C60 48 80 36 104 36 C128 36 146 48 146 70 C146 92 130 104 104 104 C78 104 62 94 62 72 Z\" fill=\"#2340D8\"></path><path d=\"M84 66 C87 61 92 61 95 66 M113 66 C116 61 121 61 124 66\" stroke-width=\"2.4\"></path><path d=\"M99 74 C99 70 109 70 109 74 C109 78 105 80 104 80 C103 80 99 78 99 74 Z\" fill=\"#FFFFFF\" stroke-width=\"1.6\"></path><path d=\"M104 80 L104 84 M96 84 C99 89 103 89 104 84 C105 89 109 89 112 84\" stroke-width=\"2\"></path><path d=\"M84 78 L66 75 M84 83 L67 86 M124 78 L142 75 M124 83 L141 86\" stroke-width=\"1.6\"></path><path d=\"M28 60 C40 66 58 62 78 55 L70 46 C54 46 38 52 28 60 Z\" fill=\"#FFFFFF\"></path><path d=\"M66 54 C64 28 84 14 106 14 C130 14 146 30 146 52 C122 44 92 44 66 54 Z\" fill=\"#FFFFFF\"></path><path d=\"M106 14 C102 26 100 38 100 46 M84 20 C80 30 80 40 82 48 M128 20 C130 30 130 40 128 47\" stroke-width=\"1.8\" stroke=\"#2340D8\"></path><circle cx=\"106\" cy=\"12\" r=\"4\" fill=\"#FFFFFF\"></circle><circle cx=\"90\" cy=\"26\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"96\" cy=\"34\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"88\" cy=\"38\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"116\" cy=\"24\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"122\" cy=\"32\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"114\" cy=\"36\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"136\" cy=\"34\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle><circle cx=\"74\" cy=\"40\" r=\"1.7\" fill=\"#2340D8\" stroke=\"none\"></circle></g><g transform=\"translate(60 120) rotate(20) scale(1 1)\"><path d=\"M-4 -2 L4 -2 L4 2 L-4 2 Z\" fill=\"#FFFFFF\" stroke-width=\"1\"></path></g><g transform=\"translate(110 90) rotate(-30) scale(1 1)\"><path d=\"M-4 -2 L4 -2 L4 2 L-4 2 Z\" fill=\"#FFFFFF\" stroke-width=\"1\"></path></g><g transform=\"translate(300 110) rotate(40) scale(1 1)\"><path d=\"M-4 -2 L4 -2 L4 2 L-4 2 Z\" fill=\"#FFFFFF\" stroke-width=\"1\"></path></g><g transform=\"translate(330 170) rotate(-10) scale(1 1)\"><path d=\"M-4 -2 L4 -2 L4 2 L-4 2 Z\" fill=\"#FFFFFF\" stroke-width=\"1\"></path></g><g transform=\"translate(50 220) rotate(60) scale(1 1)\"><path d=\"M-4 -2 L4 -2 L4 2 L-4 2 Z\" fill=\"#FFFFFF\" stroke-width=\"1\"></path></g><g transform=\"translate(340 250) rotate(15) scale(1 1)\"><path d=\"M-4 -2 L4 -2 L4 2 L-4 2 Z\" fill=\"#FFFFFF\" stroke-width=\"1\"></path></g><g transform=\"translate(250 80) rotate(0) scale(1 1)\"><path d=\"M-4 -2 L4 -2 L4 2 L-4 2 Z\" fill=\"#FFFFFF\" stroke-width=\"1\"></path></g><g transform=\"translate(40 160) rotate(0) scale(1 1)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g><g transform=\"translate(352 90) rotate(0) scale(0.8 0.8)\"><path d=\"M0 -8 L0 8 M-8 0 L8 0\" stroke-width=\"2.2\"></path></g><g transform=\"translate(30 330) rotate(0) scale(0.7 0.7)\"><path d=\"M0 0 C4 -22 18 -30 26 -10 C30 -24 46 -24 48 -6 C54 -14 66 -10 68 0\"></path></g></g></svg>",
@@ -733,7 +730,7 @@ body[data-view="desk"] { background: var(--white); }
   /* =========================================================
      State (saved on this device so people can pick up where they left off)
      ========================================================= */
-  const VIEWS = ['intro1', 'intro2', 'step', 'waitlist', 'contact', 'done'];
+  const VIEWS = ['intro1', 'contact', 'onlist', 'step', 'done'];
   function freshState() {
     return { id: uid(), view: 'intro1', step: 0, answers: {}, startedAt: null, updatedAt: null, source: readSource(), done: null };
   }
@@ -762,7 +759,7 @@ body[data-view="desk"] { background: var(--white); }
 
   const app = $('#app');
   const currentStep = () => (view === 'step' ? STEPS[state.step] : null);
-  const order = (v, step) => (v === 'desk' ? -1 : v === 'step' ? 2 + step : v === 'intro1' ? 0 : v === 'intro2' ? 1 : v === 'waitlist' ? 2 + TOTAL : v === 'contact' ? 3 + TOTAL : 4 + TOTAL);
+  const order = (v, step) => (v === 'desk' ? -1 : v === 'intro1' ? 0 : v === 'contact' ? 1 : v === 'onlist' ? 2 : v === 'step' ? 3 + step : 3 + TOTAL);
 
   /* =========================================================
      Rendering
@@ -817,13 +814,10 @@ body[data-view="desk"] { background: var(--white); }
   }
 
   function hintText() {
-    const p = PRICE_POINTS[state.answers.price_per_coffee];
+    const p = PRICE_POINTS[state.answers.monthly_price];
     if (!p) return '';
-    const n = parseInt(state.answers.coffees_per_month, 10) || 20;
-    const total = p.per * n;
     const lead = p.kind === 'under' ? 'That’s under ' : p.kind === 'over' ? 'That’s ' : 'That’s about ';
-    const strong = p.kind === 'under' ? inr(total) : p.kind === 'over' ? inr(total) + '+' : inr(Math.round(total / 100) * 100);
-    return `${lead}<strong>${strong} a month</strong> for ${n} coffees.`;
+    return `${lead}<strong>${inr(p.per)}${p.kind === 'over' ? '+' : ''} a cup</strong> if you go every day.`;
   }
   function hintHTML() {
     const t = hintText();
@@ -839,10 +833,11 @@ body[data-view="desk"] { background: var(--white); }
       body = `<div class="opts"><label class="field-label">${esc(s.label)}
         <textarea data-text="${s.id}" placeholder="${esc(s.placeholder)}" maxlength="300">${esc(state.answers[s.id] || '')}</textarea></label></div>`;
     }
-    if (s.kind === 'about') {
+    if (s.kind === 'groups') {
       body = `<div class="groups">${s.groups.map((g, k) => `<div class="group" style="--i:${k * 4}">
-        <p class="group-label" id="g-${g.id}">${esc(g.label)}</p>${chipsHTML(g.id, g.opts, false, g.label)}</div>`).join('')}</div>`;
+        <p class="group-label" id="g-${g.id}">${esc(g.label)}${g.note ? `<span class="group-note"> · ${esc(g.note)}</span>` : ''}</p>${chipsHTML(g.id, g.opts, g.multi, g.label)}</div>`).join('')}</div>`;
     }
+    const last = i === TOTAL - 1;
     return `
       ${topHTML(i + 1)}
       <div class="art-wrap">${ART['q' + (i + 1)]}</div>
@@ -855,7 +850,7 @@ body[data-view="desk"] { background: var(--white); }
       <p class="error" id="err" role="alert"></p>
       <div class="foot">
         ${s.optional ? '<button type="button" class="text-btn" data-action="skip">Skip</button>' : ''}
-        <button type="submit" class="btn">Next${ICON.arrow}</button>
+        <button type="submit" class="btn">${last ? 'Finish' : 'Next'}${ICON.arrow}</button>
       </div>`;
   }
 
@@ -864,78 +859,36 @@ body[data-view="desk"] { background: var(--white); }
       <div class="hero">${animatedHero(ART.intro1Hero)}</div>
       <div class="intro-copy">
         <p class="eyebrow rise" style="--d:.25s">Introducing Otter Pass</p>
-        <h1 tabindex="-1" style="--base:.4s;--ul:1.05s">${words('Your favourite cafés.')}<br><span class="underlined">${words('One monthly pass.', 3)}<span class="ul">${drawable(ART.intro1Underline)}</span></span></h1>
-        <p class="lede rise" style="--d:.95s">A set number of coffees every month, at 20+ independent cafés across Bengaluru.</p>
+        <h1 tabindex="-1" style="--base:.4s;--ul:1.1s">${words('Great coffee every morning.')}<br><span class="underlined">${words('One monthly pass.', 4)}<span class="ul">${drawable(ART.intro1Underline)}</span></span></h1>
+        <p class="lede rise" style="--d:1s">Pay once a month and grab a coffee every day at handpicked restaurants near you.</p>
       </div>
       <div class="foot stack">
-        <button type="submit" class="btn cta" style="--d:1.15s">${SHINE}Continue${ICON.arrow}</button>
-        <div class="dots" aria-hidden="true"><span class="on"></span><span></span></div>
-      </div>`;
-  }
-
-  function intro2HTML() {
-    return `
-      <div class="intro2-art">${ART.intro2}</div>
-      <div class="intro2-copy">
-        <h1 tabindex="-1" style="--base:.2s">${words('Help us')}<br>${words('shape it.', 2)}</h1>
-        <p class="lede rise" style="--d:.55s">A few quick questions about how you drink coffee.</p>
-        <div class="facts">
-          <div class="fact" style="--i:0"><span>${ICON.clock}</span>About 2 minutes</div>
-          <div class="fact" style="--i:1"><span>${ICON.lock}</span>Your details are never shared</div>
-        </div>
-      </div>
-      <div class="foot stack">
-        <button type="submit" class="btn cta" style="--d:1s">${SHINE}Start${ICON.arrow}</button>
-        <p class="foot-note rise" style="--d:1.2s">Your answers are only used to design Otter Pass.</p>
+        <button type="submit" class="btn cta" style="--d:1.2s">${SHINE}Join the waitlist${ICON.arrow}</button>
         ${CONFIG.submitUrl ? '' : '<p class="preview-note">Preview mode: responses stay in this browser until submitUrl is set.</p>'}
-        <div class="dots" aria-hidden="true"><span></span><span class="on"></span></div>
       </div>`;
   }
 
-  // The earlier "You're on the list" ticket (now the otter's job on the thank-you screen),
-  // recoloured blue-on-white for the waitlist question.
+  // The ticket from the earlier waitlist screen, recoloured blue-on-white for "Save your spot".
   function ticketArt() {
     return ART.ticket
       .replace(/#FFFFFF/g, '__W').replace(/#2340D8/g, '#FFFFFF').replace(/__W/g, '#2340D8').replace(/#1830B0/g, '#2340D8');
   }
 
-  function waitlistHTML() {
-    if (state.answers.waitlist_consent === undefined) state.answers.waitlist_consent = true;
-    const on = !!state.answers.waitlist_consent;
-    return `
-      <div class="top">
-        <button type="button" class="back" data-action="back" aria-label="Back">${ICON.back}</button>
-        <span class="top-note">Almost done</span>
-      </div>
-      <div class="art-wrap ticket">${ticketArt()}</div>
-      <div class="head">
-        <h1 class="title" id="q-title" tabindex="-1">Want early access?</h1>
-        <p class="sub">Join the waitlist and get an exclusive launch discount.</p>
-      </div>
-      <div class="opts list" style="padding-top:18px">
-        <button type="button" class="opt" data-action="consent" aria-pressed="${on}">
-          <span>Yes, add me to the waitlist</span>${markHTML(SQUARE)}</button>
-      </div>
-      <p class="error" id="err" role="alert"></p>
-      <div class="foot stack">
-        <button type="submit" class="btn" id="submit-btn">Next${ICON.arrow}</button>
-      </div>`;
-  }
-
+  // "Save your spot": joining the waitlist comes first, the survey is optional after it.
   function contactHTML() {
     const a = state.answers;
     return `
       <div class="top">
         <button type="button" class="back" data-action="back" aria-label="Back">${ICON.back}</button>
-        <span class="top-note">Last step</span>
+        <span class="top-note">Takes 10 seconds</span>
       </div>
-      <div class="spacer"></div>
+      <div class="art-wrap ticket">${ticketArt()}</div>
       <div class="head">
-        <h1 class="title" id="q-title" tabindex="-1">Your details</h1>
-        <p class="sub">So we can reach you about Otter Pass.</p>
+        <h1 class="title" id="q-title" tabindex="-1">Save your spot.</h1>
+        <p class="sub">Early members get a launch discount.</p>
       </div>
       <div class="fields" id="contact">
-        <label class="field-label">Name (optional)
+        <label class="field-label">Name
           <span class="field"><input id="c-name" type="text" data-text="name" value="${esc(a.name || '')}" placeholder="Your name"
             autocomplete="name" autocapitalize="words" maxlength="60" aria-describedby="c-name-err" enterkeyhint="next"></span>
         </label>
@@ -951,34 +904,43 @@ body[data-view="desk"] { background: var(--white); }
             inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="100" aria-describedby="c-email-err" enterkeyhint="done"></span>
         </label>
         <p class="field-err" id="c-email-err" role="alert"></p>
-        <p class="fine">Phone or email, whichever you prefer. We’ll only message you about Otter Pass. Unsubscribe anytime.</p>
+        <p class="fine">We’ll only message you about Otter Pass.</p>
       </div>
       <p class="error" id="err" role="alert"></p>
       <div class="foot stack">
-        <button type="submit" class="btn">Submit${ICON.arrow}</button>
+        <button type="submit" class="btn">Join the waitlist${ICON.arrow}</button>
       </div>`;
+  }
+
+  // Blue celebration screens: "You're on the list" (asks for the survey) and the endings.
+  function celebrateHTML(artKey, title, text, foot, burst) {
+    return `
+      ${ART[artKey + 'Confetti']}
+      <div class="end-art pop"${burst ? ' data-action="burst"' : ''}>${ART[artKey]}</div>
+      <div class="end-copy">
+        <h1 tabindex="-1" aria-label="${title.replace('<br>', ' ')}"><span aria-hidden="true">${letters(title)}</span></h1>
+        <p>${text}</p>
+      </div>
+      <div class="end-foot">${foot}</div>`;
+  }
+
+  function onlistHTML() {
+    return celebrateHTML('thanksList', 'You’re on the list.',
+      `Help us get the price right? ${TOTAL} quick questions, about 2 minutes.`,
+      `<button type="submit" class="btn cta">${SHINE}Let’s go${ICON.arrow}</button>
+        <button type="button" class="text-btn block" data-action="later">Maybe later</button>`, true);
   }
 
   function doneHTML() {
     const d = state.done || {};
-    const exit = d.status === 'screened_out';
-    const key = exit ? 'exit' : d.waitlist ? 'thanksList' : 'thanks';
-    const copy = {
-      thanks: ['Thank you.', 'Your answers will help shape Otter Pass.'],
-      thanksList: ['You’re on the list.', 'Thanks for your answers. We’ll be in touch before launch with your discount.'],
-      exit: ['Thanks for<br>stopping by.', 'Otter Pass is made for regular coffee drinkers, so we’ll stop here. Know someone who’d love it?'],
-    }[key];
-    return `
-      ${ART[key + 'Confetti']}
-      <div class="end-art pop"${exit ? '' : ' data-action="burst"'}>${ART[key]}</div>
-      <div class="end-copy">
-        <h1 tabindex="-1" aria-label="${copy[0].replace('<br>', ' ')}"><span aria-hidden="true">${letters(copy[0])}</span></h1>
-        <p>${copy[1]}</p>
-      </div>
-      <div class="end-foot">
-        <button type="button" class="btn cta" data-action="share">${SHINE}${ICON.share}${exit ? 'Share the survey' : 'Share with a friend'}</button>
-        ${exit ? '' : '<p class="foot-note">Know someone who runs on coffee?<br>Send them the survey.</p>'}
-      </div>`;
+    if (d.status === 'screened_out') {
+      return celebrateHTML('exit', 'Thanks for<br>stopping by.',
+        'Otter Pass is made for coffee drinkers, but you’re still on the list. Know someone who’d love it?',
+        `<button type="button" class="btn cta" data-action="share">${SHINE}${ICON.share}Share Otter Pass</button>`, false);
+    }
+    return celebrateHTML('thanks', 'You’re all set.', 'We’ll message you before launch with your discount.',
+      `<button type="button" class="btn cta" data-action="share">${SHINE}${ICON.share}Share with a friend</button>
+        <p class="foot-note">Know someone who runs on coffee?</p>`, true);
   }
 
   function deskHTML() {
@@ -987,7 +949,7 @@ body[data-view="desk"] { background: var(--white); }
       <div class="desk-copy">
         <p class="eyebrow">Otter Pass</p>
         <h1 tabindex="-1" style="--base:.25s;--ul:.8s"><span class="underlined">${words('Made for')}<span class="ul">${drawable(ART.deskUnderline)}</span></span><br>${words('your phone.', 2)}</h1>
-        <p class="lede">This survey works best on mobile. Scan the code to open it there. It takes about 2 minutes.</p>
+        <p class="lede">Scan the code to join the Otter Pass waitlist on your phone. It takes 10 seconds.</p>
         <div class="desk-row">
           <div class="qr" id="qr" hidden><div class="frame">${ART.qrFrame}</div><div class="code" id="qr-code"></div></div>
           <div class="desk-actions">
@@ -1001,7 +963,7 @@ body[data-view="desk"] { background: var(--white); }
 
   function screenTheme() {
     if (view === 'desk') return 'light';
-    if (view === 'intro2') return 'blue';
+    if (view === 'onlist') return 'blue';
     if (view === 'step') return STEPS[state.step].blue ? 'blue' : 'light';
     if (view === 'done') return state.done && state.done.status === 'screened_out' ? 'light' : 'blue';
     return 'light';
@@ -1197,9 +1159,8 @@ body[data-view="desk"] { background: var(--white); }
     } else {
       let inner = '';
       if (view === 'intro1') inner = intro1HTML();
-      if (view === 'intro2') inner = intro2HTML();
+      if (view === 'onlist') inner = onlistHTML();
       if (view === 'step') inner = stepHTML(STEPS[state.step], state.step);
-      if (view === 'waitlist') inner = waitlistHTML();
       if (view === 'contact') inner = contactHTML();
       if (view === 'done') inner = doneHTML();
       const cls = `screen ${theme}${dir && !reducedMotion() ? ' anim' + (dir < 0 ? ' rev' : '') : ''}`;
@@ -1208,7 +1169,7 @@ body[data-view="desk"] { background: var(--white); }
 
     fit();
     window.scrollTo(0, 0);
-    if (view === 'done' && state.done && state.done.status !== 'screened_out') {
+    if ((view === 'done' && state.done && state.done.status !== 'screened_out') || view === 'onlist') {
       setTimeout(() => { if (token === renderToken) burst($('.end-art', app)); }, dir ? 650 : 400);
     }
     const h1 = $('h1', app);
@@ -1220,7 +1181,7 @@ body[data-view="desk"] { background: var(--white); }
       const pct = +fill.dataset.pct;
       requestAnimationFrame(() => requestAnimationFrame(() => fill.setAttribute('stroke-dasharray', `${pct} 100`)));
       lastPct = pct;
-    } else if (view === 'intro2' || view === 'intro1') {
+    } else {
       lastPct = 0;
     }
   }
@@ -1264,8 +1225,17 @@ body[data-view="desk"] { background: var(--white); }
   });
 
   function next() {
-    if (view === 'intro1') { goTo('intro2', null, 1); return; }
-    if (view === 'intro2') {
+    if (view === 'intro1') { goTo('contact', null, 1); return; }
+    if (view === 'contact') {
+      if (!validateContact()) return;
+      // Save the waitlist sign-up now, so it counts even if the survey is skipped.
+      // The survey answers later update this same row (same response_id).
+      if (!state.joinedAt) state.joinedAt = Date.now();
+      send(buildPayload('waitlist'));
+      goTo('onlist', null, 1);
+      return;
+    }
+    if (view === 'onlist') {
       if (!state.startedAt) state.startedAt = Date.now();
       goTo('step', 0, 1);
       return;
@@ -1275,27 +1245,18 @@ body[data-view="desk"] { background: var(--white); }
       if (!validate(s)) return;
       const ends = s.opts && s.opts.some((o) => o.endsSurvey && o.label === state.answers[s.id]);
       if (ends) { finish('screened_out'); return; }
-      if (state.step === TOTAL - 1) goTo('waitlist', null, 1);
+      if (state.step === TOTAL - 1) finish('complete');
       else goTo('step', state.step + 1, 1);
-      return;
-    }
-    if (view === 'waitlist') {
-      goTo('contact', null, 1);
-      return;
-    }
-    if (view === 'contact') {
-      if (!validateContact()) return;
-      finish('complete');
     }
   }
 
   function back() {
     if (depth > 0) { history.back(); return; }
     // Resumed session with no history to go back through.
-    if (view === 'contact') goTo('waitlist', null, -1, 'replace');
-    else if (view === 'waitlist') goTo('step', TOTAL - 1, -1, 'replace');
+    if (view === 'contact') goTo('intro1', null, -1, 'replace');
+    else if (view === 'onlist') goTo('contact', null, -1, 'replace');
     else if (view === 'step' && state.step > 0) goTo('step', state.step - 1, -1, 'replace');
-    else if (view === 'step') goTo('intro2', null, -1, 'replace');
+    else if (view === 'step') goTo('onlist', null, -1, 'replace');
   }
 
   /* =========================================================
@@ -1315,9 +1276,10 @@ body[data-view="desk"] { background: var(--white); }
   function validate(s) {
     const a = state.answers;
     if (s.kind === 'text') return true;
-    if (s.kind === 'about') {
-      if (!a.age || !a.occupation) {
-        showError(MSG.about, $('.groups', app));
+    if (s.kind === 'groups') {
+      const missing = s.groups.some((g) => { const v = a[g.id]; return Array.isArray(v) ? !v.length : !v; });
+      if (missing) {
+        showError(MSG.where, $('.groups', app));
         return false;
       }
       return true;
@@ -1358,38 +1320,41 @@ body[data-view="desk"] { background: var(--white); }
   /* =========================================================
      Submitting
      ========================================================= */
+  // status: 'waitlist' (joined, survey not done yet), 'complete' or 'screened_out'.
+  // Every send carries the contact details, because a later send replaces the whole row.
   function buildPayload(status) {
     const a = state.answers;
-    const upto = status === 'screened_out' ? state.step : TOTAL - 1;
-    const joined = status === 'complete' && !!a.waitlist_consent;
+    const upto = status === 'waitlist' ? -1 : status === 'screened_out' ? state.step : TOTAL - 1;
     const p = {
       response_id: state.id,
+      form: 'waitlist-first',
       status,
       submitted_at: new Date().toISOString(),
+      joined_at: state.joinedAt ? new Date(state.joinedAt).toISOString() : '',
       started_at: state.startedAt ? new Date(state.startedAt).toISOString() : '',
       source: state.source || '',
+      waitlist_consent: 'Yes',
+      name: trim(a.name),
+      phone: phoneOk(a.phone) ? '+91' + normPhone(a.phone) : '',
+      email: emailOk(a.email) ? trim(a.email) : '',
     };
     const val = (v) => (Array.isArray(v) ? v.join('; ') : trim(v));
     STEPS.forEach((s, i) => {
       const asked = i <= upto;
-      if (s.kind === 'about') {
+      if (s.groups) {
         s.groups.forEach((g) => { p[g.id] = asked ? val(a[g.id]) : ''; });
         return;
       }
       p[s.id] = asked ? val(a[s.id]) : '';
     });
-    p.waitlist_consent = status === 'complete' ? (joined ? 'Yes' : 'No') : '';
-    const done = status === 'complete';
-    p.name = done ? trim(a.name) : '';
-    p.phone = done && phoneOk(a.phone) ? '+91' + normPhone(a.phone) : '';
-    p.email = done && emailOk(a.email) ? trim(a.email) : '';
     return p;
   }
 
+  // "Maybe later" ends here too: the sign-up was already sent when they joined.
   function finish(status) {
     const payload = buildPayload(status);
-    send(payload);
-    state.done = { status, at: Date.now(), waitlist: payload.waitlist_consent === 'Yes' };
+    if (status !== 'waitlist') send(payload);
+    state.done = { status, at: Date.now(), waitlist: true };
     shareName = payload.name.replace(/\s+/g, ' ').slice(0, 40);
     state.answers = {}; // don't keep personal details on the device once sent
     goTo('done', null, 1, 'replace');
@@ -1533,10 +1498,10 @@ body[data-view="desk"] { background: var(--white); }
   async function share() {
     // The sharer's name becomes the new respondent's `source`, so referrals are traceable.
     const url = surveyUrl(shareName || 'share');
-    const text = 'I just took a 2-minute survey about Otter Pass, a coffee subscription for Bengaluru’s independent cafés. Take it too:';
+    const text = 'I just joined the Otter Pass waitlist: pay once a month and grab a coffee every day at handpicked restaurants in Bengaluru. Join here:';
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'Otter Pass survey', text: text + ' ' + url }); // one string, so the link always comes after the message
+        await navigator.share({ title: 'Otter Pass', text: text + ' ' + url }); // one string, so the link always comes after the message
         return;
       } catch (err) {
         if (err && err.name === 'AbortError') return;
@@ -1606,7 +1571,8 @@ body[data-view="desk"] { background: var(--white); }
     if (!multi) {
       a[field] = value;
     } else {
-      const opts = s.opts || [];
+      const cfg = (s && s.groups && s.groups.find((g) => g.id === field)) || s || {}; // a question, or one group of it
+      const opts = cfg.opts || [];
       let list = Array.isArray(a[field]) ? a[field].slice() : [];
       const opt = opts.find((o) => o.label === value) || {};
       if (list.includes(value)) {
@@ -1614,8 +1580,8 @@ body[data-view="desk"] { background: var(--white); }
       } else {
         if (opt.exclusive) list = [];
         else list = list.filter((x) => !(opts.find((o) => o.label === x) || {}).exclusive);
-        if (s.max && list.length >= s.max) {
-          showError(MSG.max(s.max), group);
+        if (cfg.max && list.length >= cfg.max) {
+          showError(MSG.max(cfg.max), group);
           return;
         }
         list.push(value);
@@ -1652,7 +1618,12 @@ body[data-view="desk"] { background: var(--white); }
     if (action) {
       const act = action.dataset.action;
       if (act === 'back') back();
-      if (act === 'skip') { delete state.answers.cafe_suggestions; goTo('step', state.step + 1, 1); }
+      if (act === 'skip') {
+        delete state.answers[currentStep().id];
+        if (state.step === TOTAL - 1) finish('complete');
+        else goTo('step', state.step + 1, 1);
+      }
+      if (act === 'later') finish('waitlist');
       if (act === 'share') share();
       if (act === 'burst') burst(action, 0.6);
       if (act === 'tap-card') {
@@ -1662,15 +1633,6 @@ body[data-view="desk"] { background: var(--white); }
       }
       if (act === 'copy') copyLink(action);
       if (act === 'continue') goTo(state.done ? 'done' : state.view, state.step, 1); // back to where they were
-      if (act === 'consent') {
-        const on = !state.answers.waitlist_consent;
-        state.answers.waitlist_consent = on;
-        action.setAttribute('aria-pressed', String(on));
-        if (on) { action.classList.toggle('pop', false); void action.offsetWidth; action.classList.add('pop'); }
-        clearError();
-        fitAnimated();
-        save();
-      }
       return;
     }
     const opt = e.target.closest('.opt[data-value]');
